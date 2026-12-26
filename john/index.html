@@ -674,7 +674,7 @@
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
           </svg>
-          <span id="hearBtnLabel">Tap to hear me</span>
+          <span id="hearBtnLabel">Tap to hear John</span>
         </button>
 
         <button type="button" class="btn" id="arBtn">
@@ -727,8 +727,10 @@
       const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       /* Populate text & links from CARD_CONFIG */
+      const hearLabelIdle = `Tap to hear ${CARD_CONFIG.first}`;
       document.getElementById("cardName").textContent = CARD_CONFIG.fullName;
       document.getElementById("cardRole").textContent = CARD_CONFIG.role;
+      document.getElementById("hearBtnLabel").textContent = hearLabelIdle;
       document.getElementById("arBtnLabel").textContent = `Put ${CARD_CONFIG.first} Anywhere`;
       document.getElementById("linkPhone").href = "tel:" + CARD_CONFIG.phone.replace(/[^+\d]/g, "");
       document.getElementById("linkEmail").href = "mailto:" + CARD_CONFIG.email;
@@ -800,7 +802,7 @@
         idleVideo.classList.add("is-active");
         idleVideo.play().catch(() => {});
         hearBtn.classList.remove("is-playing");
-        hearBtnLabel.textContent = "Tap to hear me";
+        hearBtnLabel.textContent = hearLabelIdle;
         speechBar.classList.remove("is-visible");
         speechFill.style.transform = "scaleX(0)";
         saveContactBtn.classList.remove("is-cue");
