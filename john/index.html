@@ -50,9 +50,32 @@
       --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
       --radius-sm: 10px;
+      --radius-md: 16px;
       --radius-pill: 999px;
       --focus-ring: #2EE6B0;
       --shadow-float: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --backdrop-dark: rgba(3, 7, 6, 0.76);
+      --backdrop-light: rgba(17, 24, 21, 0.48);
+      --stage-dark: rgba(7, 18, 15, 0.85);
+      --stage-light: #EEF3F1;
+      --phone-bezel: #1A2421;
+      --phone-bezel-stroke: #3A4D47;
+      --phone-screen-dark: #0D1714;
+      --phone-screen-light: #FFFFFF;
+      --nfc-card-top: #1E2E29;
+      --nfc-card-bot: #0D1614;
+      --nfc-card-ink: #EEF5F2;
+      --nfc-chip: #F59E0B;
+      --qr-paper: #FFFFFF;
+      --qr-ink: #111815;
+      --avatar-suit: #2B3431;
+      --avatar-shirt: #0EA5E9;
+      --avatar-skin: #E4B799;
+      --notif-bg-dark: rgba(14, 24, 21, 0.96);
+      --notif-bg-light: #FFFFFF;
+      --line-dark: rgba(238, 245, 242, 0.16);
+      --line-light: rgba(17, 24, 21, 0.16);
+      --white: #FFFFFF;
     }
 
     *, *::before, *::after {
@@ -581,10 +604,612 @@
       margin: 2px 0 0;
     }
 
+    /* Trigger button for NFC & QR Guide */
+    .btn-share-guide {
+      min-height: 42px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background-color: transparent;
+      border-color: var(--border-soft);
+      color: var(--ink-muted);
+    }
+
+    .btn-share-guide:hover {
+      border-color: var(--holo);
+      color: var(--holo);
+      background-color: var(--holo-soft);
+    }
+
+    body.mode-natural:not(.ar-active) .btn-share-guide {
+      background-color: transparent;
+      border-color: var(--natural-border);
+      color: var(--natural-ink-muted);
+    }
+
+    body.mode-natural:not(.ar-active) .btn-share-guide:hover {
+      background-color: var(--natural-btn-hover);
+      border-color: var(--natural-accent);
+      color: var(--natural-accent);
+    }
+
+    /* NFC & QR Guide Modal */
+    .share-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background-color: var(--backdrop-dark);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    body.mode-natural:not(.ar-active) .share-modal {
+      background-color: var(--backdrop-light);
+    }
+
+    .share-modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .share-dialog {
+      width: 100%;
+      max-width: 420px;
+      max-height: calc(100svh - 32px);
+      overflow-y: auto;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      box-shadow: var(--shadow-float);
+      padding: 16px;
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.2s ease;
+    }
+
+    .share-modal.is-open .share-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    body.mode-natural:not(.ar-active) .share-dialog {
+      background-color: var(--natural-bg);
+      border-color: var(--natural-border);
+      color: var(--natural-ink);
+    }
+
+    .share-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .share-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .share-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    body.mode-natural:not(.ar-active) .share-subtitle {
+      color: var(--natural-ink-muted);
+    }
+
+    .share-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background-color: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .share-close:hover {
+      border-color: var(--holo);
+      background-color: var(--holo-soft);
+    }
+
+    body.mode-natural:not(.ar-active) .share-close {
+      border-color: var(--natural-border);
+      color: var(--natural-ink);
+    }
+
+    body.mode-natural:not(.ar-active) .share-close:hover {
+      background-color: var(--natural-btn-hover);
+      border-color: var(--natural-accent);
+    }
+
+    /* Segmented Tabs */
+    .share-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background-color: var(--stage-dark);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+    }
+
+    body.mode-natural:not(.ar-active) .share-tabs {
+      background-color: var(--stage-light);
+      border-color: var(--natural-border);
+    }
+
+    .share-tab {
+      min-height: 38px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background-color: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .share-tab[aria-selected="true"] {
+      background-color: var(--holo);
+      color: var(--bg-bottom);
+    }
+
+    body.mode-natural:not(.ar-active) .share-tab {
+      color: var(--natural-ink-muted);
+    }
+
+    body.mode-natural:not(.ar-active) .share-tab[aria-selected="true"] {
+      background-color: var(--natural-accent);
+      color: var(--white);
+    }
+
+    .share-panel[hidden] {
+      display: none;
+    }
+
+    /* Animation Stage Box */
+    .anim-stage {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      background-color: var(--stage-dark);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    body.mode-natural:not(.ar-active) .anim-stage {
+      background-color: var(--stage-light);
+      border-color: var(--natural-border);
+    }
+
+    .anim-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* SVG Theme Token Classes */
+    .svg-phone-body {
+      fill: var(--phone-bezel);
+      stroke: var(--phone-bezel-stroke);
+      stroke-width: 1.5;
+    }
+    .svg-phone-screen {
+      fill: var(--phone-screen-dark);
+    }
+    .svg-phone-island {
+      fill: var(--phone-bezel);
+    }
+    .svg-ui-bar {
+      fill: var(--line-dark);
+    }
+    .svg-ui-bar-accent {
+      fill: var(--holo);
+    }
+    .svg-notif-bg {
+      fill: var(--notif-bg-dark);
+      stroke: var(--holo);
+      stroke-width: 1.2;
+    }
+    .svg-notif-txt {
+      fill: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 6.5px;
+      font-weight: 700;
+    }
+    .svg-notif-sub {
+      fill: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 5.2px;
+    }
+    .svg-card-shell {
+      fill: var(--nfc-card-top);
+      stroke: var(--holo);
+      stroke-width: 1.2;
+    }
+    .svg-card-band {
+      fill: var(--nfc-card-bot);
+    }
+    .svg-card-chip {
+      fill: var(--nfc-chip);
+    }
+    .svg-card-txt {
+      fill: var(--nfc-card-ink);
+      font-family: var(--font-sans);
+      font-size: 6.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .svg-card-sub {
+      fill: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 5px;
+      letter-spacing: 0.08em;
+    }
+    .svg-wave {
+      fill: none;
+      stroke: var(--holo);
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+    .svg-qr-card {
+      fill: var(--qr-paper);
+      stroke: var(--line-light);
+      stroke-width: 1.2;
+    }
+    .svg-qr-ink {
+      fill: var(--qr-ink);
+    }
+    .svg-qr-label {
+      fill: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 6.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .svg-scan-beam {
+      stroke: var(--holo);
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+    .svg-scan-glow {
+      fill: var(--holo-soft);
+    }
+    .svg-bracket {
+      fill: none;
+      stroke: var(--holo);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .svg-link-arrow {
+      fill: none;
+      stroke: var(--holo);
+      stroke-width: 1.6;
+      stroke-dasharray: 4 3;
+      stroke-linecap: round;
+    }
+    .svg-mini-card {
+      fill: var(--surface-solid);
+    }
+    .svg-mini-name {
+      fill: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 7.5px;
+      font-weight: 700;
+    }
+    .svg-mini-role {
+      fill: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 5px;
+    }
+    .svg-mini-cta {
+      fill: var(--cta-bg);
+    }
+    .svg-mini-cta-txt {
+      fill: var(--cta-ink);
+      font-family: var(--font-sans);
+      font-size: 5.5px;
+      font-weight: 700;
+    }
+    .svg-avatar-suit { fill: var(--avatar-suit); }
+    .svg-avatar-shirt { fill: var(--avatar-shirt); }
+    .svg-avatar-skin { fill: var(--avatar-skin); }
+    .svg-pill-bg { fill: var(--holo); }
+    .svg-pill-txt {
+      fill: var(--bg-bottom);
+      font-family: var(--font-sans);
+      font-size: 6px;
+      font-weight: 700;
+    }
+    .svg-clock-txt {
+      fill: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .svg-cam-frame {
+      fill: var(--phone-screen-dark);
+      stroke: var(--line-dark);
+      stroke-width: 0.8;
+    }
+
+    body.mode-natural:not(.ar-active) .svg-phone-screen,
+    body.mode-natural:not(.ar-active) .svg-mini-card,
+    body.mode-natural:not(.ar-active) .svg-notif-bg {
+      fill: var(--phone-screen-light);
+    }
+    body.mode-natural:not(.ar-active) .svg-notif-bg {
+      stroke: var(--natural-accent);
+    }
+    body.mode-natural:not(.ar-active) .svg-ui-bar {
+      fill: var(--line-light);
+    }
+    body.mode-natural:not(.ar-active) .svg-ui-bar-accent,
+    body.mode-natural:not(.ar-active) .svg-pill-bg {
+      fill: var(--natural-accent);
+    }
+    body.mode-natural:not(.ar-active) .svg-pill-txt {
+      fill: var(--white);
+    }
+    body.mode-natural:not(.ar-active) .svg-wave,
+    body.mode-natural:not(.ar-active) .svg-scan-beam,
+    body.mode-natural:not(.ar-active) .svg-bracket,
+    body.mode-natural:not(.ar-active) .svg-link-arrow {
+      stroke: var(--natural-accent);
+    }
+    body.mode-natural:not(.ar-active) .svg-mini-name,
+    body.mode-natural:not(.ar-active) .svg-notif-txt,
+    body.mode-natural:not(.ar-active) .svg-clock-txt {
+      fill: var(--natural-ink);
+    }
+    body.mode-natural:not(.ar-active) .svg-mini-role,
+    body.mode-natural:not(.ar-active) .svg-notif-sub,
+    body.mode-natural:not(.ar-active) .svg-qr-label {
+      fill: var(--natural-ink-muted);
+    }
+    body.mode-natural:not(.ar-active) .svg-card-shell {
+      stroke: var(--natural-accent);
+    }
+
+    /* NFC Card Keyframes (4.4s loop) */
+    .nfc-card-group {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: nfcTapMove 4.4s ease-in-out infinite;
+    }
+    .nfc-wave-1 { animation: nfcWave 4.4s ease-out infinite; opacity: 0; }
+    .nfc-wave-2 { animation: nfcWave 4.4s ease-out 0.14s infinite; opacity: 0; }
+    .nfc-wave-3 { animation: nfcWave 4.4s ease-out 0.28s infinite; opacity: 0; }
+    .nfc-notif-group {
+      animation: nfcNotifSlide 4.4s ease-out infinite;
+      opacity: 0;
+    }
+    .nfc-card-reveal {
+      animation: cardSlideUp 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      opacity: 0;
+    }
+    .nfc-cta-pulse {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: miniCtaPulse 4.4s ease-in-out infinite;
+    }
+
+    @keyframes nfcTapMove {
+      0%, 8% { transform: translate(0px, 16px) rotate(-6deg); }
+      24%, 40% { transform: translate(70px, -44px) rotate(12deg); }
+      54%, 100% { transform: translate(0px, 16px) rotate(-6deg); }
+    }
+    @keyframes nfcWave {
+      0%, 22% { opacity: 0; transform: scale(0.5); }
+      28% { opacity: 0.95; }
+      46% { opacity: 0; transform: scale(1.65); }
+      100% { opacity: 0; }
+    }
+    .nfc-wave-ring {
+      transform-box: fill-box;
+      transform-origin: center center;
+    }
+    @keyframes nfcNotifSlide {
+      0%, 28% { opacity: 0; transform: translateY(-16px); }
+      35%, 52% { opacity: 1; transform: translateY(0px); }
+      58%, 100% { opacity: 0; transform: translateY(-8px); }
+    }
+
+    /* QR Code Keyframes (4.4s loop) */
+    .qr-scan-bar {
+      animation: qrSweep 4.4s ease-in-out infinite;
+      opacity: 0;
+    }
+    .qr-brackets {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: qrLock 4.4s ease-in-out infinite;
+    }
+    .qr-link-pill {
+      animation: qrPillPop 4.4s ease-out infinite;
+      opacity: 0;
+    }
+    .qr-link-line {
+      animation: qrLineDraw 4.4s linear infinite;
+      opacity: 0;
+    }
+    .qr-card-reveal {
+      animation: cardSlideUp 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      opacity: 0;
+    }
+    .qr-cta-pulse {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: miniCtaPulse 4.4s ease-in-out infinite;
+    }
+
+    @keyframes qrSweep {
+      0%, 10% { opacity: 0; transform: translateY(0px); }
+      16% { opacity: 1; transform: translateY(0px); }
+      34% { opacity: 1; transform: translateY(72px); }
+      44% { opacity: 1; transform: translateY(18px); }
+      50%, 100% { opacity: 0; transform: translateY(18px); }
+    }
+    @keyframes qrLock {
+      0%, 12% { transform: scale(1.06); opacity: 0.55; }
+      38%, 54% { transform: scale(0.98); opacity: 1; }
+      62%, 100% { transform: scale(1.06); opacity: 0.55; }
+    }
+    @keyframes qrLineDraw {
+      0%, 34% { opacity: 0; stroke-dashoffset: 24; }
+      42%, 58% { opacity: 1; stroke-dashoffset: 0; }
+      64%, 100% { opacity: 0; }
+    }
+    @keyframes qrPillPop {
+      0%, 36% { opacity: 0; transform: translateY(6px); }
+      43%, 57% { opacity: 1; transform: translateY(0px); }
+      63%, 100% { opacity: 0; transform: translateY(-4px); }
+    }
+    @keyframes cardSlideUp {
+      0%, 50% { opacity: 0; transform: translateY(54px); }
+      60%, 88% { opacity: 1; transform: translateY(0px); }
+      95%, 100% { opacity: 0; transform: translateY(14px); }
+    }
+    @keyframes miniCtaPulse {
+      0%, 64% { transform: scale(1); }
+      72% { transform: scale(1.09); }
+      80% { transform: scale(1); }
+      88% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    /* Steps & Live QR Box */
+    .share-steps {
+      margin: 0 0 14px;
+      padding-left: 18px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    body.mode-natural:not(.ar-active) .share-steps {
+      color: var(--natural-ink-muted);
+    }
+
+    .share-steps li + li {
+      margin-top: 4px;
+    }
+
+    .live-qr-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--stage-dark);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 12px;
+    }
+
+    body.mode-natural:not(.ar-active) .live-qr-card {
+      background-color: var(--stage-light);
+      border-color: var(--natural-border);
+    }
+
+    .live-qr-frame {
+      width: 84px;
+      height: 84px;
+      padding: 6px;
+      border-radius: 8px;
+      background-color: var(--qr-paper);
+      border: 1px solid var(--line-light);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .live-qr-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .live-qr-meta {
+      min-width: 0;
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .live-qr-meta strong {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 2px;
+    }
+
+    .live-qr-meta span {
+      display: block;
+      color: var(--ink-muted);
+      font-size: 0.75rem;
+    }
+
+    body.mode-natural:not(.ar-active) .live-qr-meta span {
+      color: var(--natural-ink-muted);
+    }
+
+    .share-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .share-actions-two {
+      grid-template-columns: 1fr 1fr;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .social-btn,
-      .btn-save.is-cue {
+      .btn-save.is-cue,
+      .nfc-card-group,
+      .nfc-wave-1,
+      .nfc-wave-2,
+      .nfc-wave-3,
+      .nfc-notif-group,
+      .nfc-card-reveal,
+      .nfc-cta-pulse,
+      .qr-scan-bar,
+      .qr-brackets,
+      .qr-link-pill,
+      .qr-link-line,
+      .qr-card-reveal,
+      .qr-cta-pulse {
         animation: none !important;
+      }
+      .nfc-card-reveal,
+      .qr-card-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .qr-brackets {
+        opacity: 1 !important;
       }
       * {
         transition-duration: 0.01ms !important;
@@ -696,8 +1321,254 @@
         <span id="saveContactLabel">Save Contact</span>
       </button>
 
+      <button type="button" class="btn btn-share-guide" id="shareModalBtn" aria-haspopup="dialog" aria-controls="shareModal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+          <path d="M14 14h3v3h-3z"></path>
+          <path d="M20 14v7"></path>
+          <path d="M14 20h3"></path>
+        </svg>
+        <span>Share · NFC &amp; QR Guide</span>
+      </button>
+
       <p class="footer-note">No app or login required · Tap Save Contact to keep this card</p>
     </footer>
+  </div>
+
+  <!-- NFC Card & QR Code Selection Modal -->
+  <div class="share-modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" hidden>
+    <div class="share-dialog">
+      <div class="share-header">
+        <div>
+          <h2 class="share-title" id="shareModalTitle">How to open this card</h2>
+          <p class="share-subtitle">Pick NFC Card or QR Code to see how it launches</p>
+        </div>
+        <button type="button" class="share-close" id="shareCloseBtn" aria-label="Close guide">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="share-tabs" role="tablist" aria-label="Card sharing method">
+        <button type="button" class="share-tab" id="tabNfc" role="tab" aria-selected="true" aria-controls="panelNfc">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"></path>
+            <path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"></path>
+            <path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"></path>
+            <path d="M16.37 2a20.16 20.16 0 0 1 0 20"></path>
+          </svg>
+          <span>NFC Card</span>
+        </button>
+        <button type="button" class="share-tab" id="tabQr" role="tab" aria-selected="false" aria-controls="panelQr">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M20 14v7"></path>
+            <path d="M14 20h3"></path>
+          </svg>
+          <span>QR Code</span>
+        </button>
+      </div>
+
+      <!-- Panel 1: NFC Card -->
+      <section class="share-panel" id="panelNfc" role="tabpanel" aria-labelledby="tabNfc">
+        <div class="anim-stage">
+          <svg viewBox="0 0 320 175" role="img" aria-label="Animation showing an NFC card tapping the top of a smartphone, triggering a notification banner that opens John Curri's digital business card.">
+            <defs>
+              <clipPath id="nfcScreenClip">
+                <rect x="190" y="21" width="84" height="133" rx="10"></rect>
+              </clipPath>
+            </defs>
+
+            <!-- Smartphone -->
+            <rect class="svg-phone-body" x="184" y="14" width="96" height="147" rx="15"></rect>
+            <rect class="svg-phone-screen" x="190" y="21" width="84" height="133" rx="10"></rect>
+
+            <g clip-path="url(#nfcScreenClip)">
+              <!-- Lock screen base -->
+              <text class="svg-clock-txt" x="232" y="62" text-anchor="middle">9:41</text>
+              <rect class="svg-ui-bar" x="210" y="70" width="44" height="4" rx="2"></rect>
+              <rect class="svg-ui-bar" x="206" y="128" width="52" height="5" rx="2.5"></rect>
+              <rect class="svg-ui-bar" x="214" y="137" width="36" height="4" rx="2"></rect>
+
+              <!-- NFC Browser Notification Banner -->
+              <g class="nfc-notif-group">
+                <rect class="svg-notif-bg" x="195" y="34" width="74" height="26" rx="6"></rect>
+                <circle class="svg-ui-bar-accent" cx="204" cy="47" r="4.5"></circle>
+                <text class="svg-notif-txt" x="213" y="45">Open Card</text>
+                <text class="svg-notif-sub" x="213" y="53">b7series-cell.github.io</text>
+              </g>
+
+              <!-- Mini Digital Business Card Reveal -->
+              <g class="nfc-card-reveal">
+                <rect class="svg-mini-card" x="190" y="21" width="84" height="133" rx="10"></rect>
+                <rect class="svg-ui-bar-accent" x="206" y="34" width="52" height="5" rx="2.5"></rect>
+                <!-- Simplified John avatar -->
+                <circle class="svg-avatar-skin" cx="232" cy="61" r="10"></circle>
+                <path class="svg-avatar-suit" d="M214 96c0-13 7-21 18-21s18 8 18 21v2h-36z"></path>
+                <path class="svg-avatar-shirt" d="M227 75h10l-5 13z"></path>
+                <text class="svg-mini-name" x="232" y="111" text-anchor="middle">John Curri</text>
+                <text class="svg-mini-role" x="232" y="119" text-anchor="middle">Space Coast Real Estate</text>
+                <g class="nfc-cta-pulse">
+                  <rect class="svg-mini-cta" x="204" y="128" width="56" height="15" rx="7.5"></rect>
+                  <text class="svg-mini-cta-txt" x="232" y="137.5" text-anchor="middle">Save Contact</text>
+                </g>
+              </g>
+            </g>
+
+            <!-- Dynamic island -->
+            <rect class="svg-phone-island" x="220" y="24" width="24" height="5.5" rx="2.75"></rect>
+
+            <!-- NFC Radio Wave Rings at top-left edge -->
+            <g>
+              <circle class="svg-wave nfc-wave-ring nfc-wave-1" cx="182" cy="34" r="11"></circle>
+              <circle class="svg-wave nfc-wave-ring nfc-wave-2" cx="182" cy="34" r="19"></circle>
+              <circle class="svg-wave nfc-wave-ring nfc-wave-3" cx="182" cy="34" r="27"></circle>
+            </g>
+
+            <!-- Physical NFC Business Card -->
+            <g class="nfc-card-group">
+              <rect class="svg-card-shell" x="30" y="64" width="90" height="56" rx="7"></rect>
+              <rect class="svg-card-band" x="31" y="96" width="88" height="23" rx="0"></rect>
+              <rect class="svg-card-chip" x="40" y="74" width="13" height="10" rx="2"></rect>
+              <path class="svg-wave" d="M104 75a8 8 0 0 1 0 10" stroke-width="1.6"></path>
+              <path class="svg-wave" d="M108 72a12 12 0 0 1 0 16" stroke-width="1.6"></path>
+              <text class="svg-card-txt" x="40" y="108">JOHN CURRI</text>
+              <text class="svg-card-sub" x="40" y="115">NFC CARD</text>
+            </g>
+          </svg>
+        </div>
+
+        <ol class="share-steps">
+          <li>Hold the card to the <strong>top back edge of iPhone</strong> or <strong>center back of Android</strong>.</li>
+          <li>Tap the browser notification banner that slides down on screen.</li>
+          <li>John's digital card opens instantly — no app required.</li>
+        </ol>
+
+        <div class="share-actions">
+          <button type="button" class="btn btn-sm" id="copyNfcUrlBtn">Copy NFC Link (?src=nfc)</button>
+        </div>
+      </section>
+
+      <!-- Panel 2: QR Code -->
+      <section class="share-panel" id="panelQr" role="tabpanel" aria-labelledby="tabQr" hidden>
+        <div class="anim-stage">
+          <svg viewBox="0 0 320 175" role="img" aria-label="Animation showing a printed QR code being scanned, displaying an open link badge, and pulling up John Curri's digital business card on a phone.">
+            <defs>
+              <clipPath id="qrScreenClip">
+                <rect x="190" y="21" width="84" height="133" rx="10"></rect>
+              </clipPath>
+            </defs>
+
+            <!-- Printed QR Card on Left -->
+            <rect class="svg-qr-card" x="30" y="42" width="88" height="88" rx="8"></rect>
+            <!-- Stylized QR Pattern -->
+            <rect class="svg-qr-ink" x="42" y="54" width="18" height="18" rx="2"></rect>
+            <rect class="svg-qr-card" x="46" y="58" width="10" height="10" rx="1"></rect>
+            <rect class="svg-qr-ink" x="49" y="61" width="4" height="4"></rect>
+
+            <rect class="svg-qr-ink" x="88" y="54" width="18" height="18" rx="2"></rect>
+            <rect class="svg-qr-card" x="92" y="58" width="10" height="10" rx="1"></rect>
+            <rect class="svg-qr-ink" x="95" y="61" width="4" height="4"></rect>
+
+            <rect class="svg-qr-ink" x="42" y="100" width="18" height="18" rx="2"></rect>
+            <rect class="svg-qr-card" x="46" y="104" width="10" height="10" rx="1"></rect>
+            <rect class="svg-qr-ink" x="49" y="107" width="4" height="4"></rect>
+
+            <rect class="svg-qr-ink" x="66" y="56" width="6" height="6"></rect>
+            <rect class="svg-qr-ink" x="76" y="62" width="6" height="6"></rect>
+            <rect class="svg-qr-ink" x="64" y="70" width="6" height="6"></rect>
+            <rect class="svg-qr-ink" x="74" y="74" width="12" height="6"></rect>
+            <rect class="svg-qr-ink" x="44" y="80" width="10" height="6"></rect>
+            <rect class="svg-qr-ink" x="60" y="84" width="6" height="10"></rect>
+            <rect class="svg-qr-ink" x="72" y="88" width="8" height="6"></rect>
+            <rect class="svg-qr-ink" x="88" y="80" width="14" height="6"></rect>
+            <rect class="svg-qr-ink" x="96" y="92" width="8" height="10"></rect>
+            <rect class="svg-qr-ink" x="68" y="102" width="10" height="6"></rect>
+            <rect class="svg-qr-ink" x="82" y="100" width="6" height="14"></rect>
+            <rect class="svg-qr-ink" x="94" y="108" width="12" height="8"></rect>
+            <rect class="svg-qr-ink" x="68" y="112" width="8" height="6"></rect>
+
+            <!-- Scanner Viewfinder Brackets -->
+            <g class="qr-brackets">
+              <path class="svg-bracket" d="M26 56v-18h18"></path>
+              <path class="svg-bracket" d="M104 38h18v18"></path>
+              <path class="svg-bracket" d="M26 116v18h18"></path>
+              <path class="svg-bracket" d="M104 134h18v-18"></path>
+            </g>
+
+            <!-- Animated Laser Sweep Line -->
+            <g class="qr-scan-bar">
+              <rect class="svg-scan-glow" x="32" y="44" width="84" height="10"></rect>
+              <line class="svg-scan-beam" x1="30" y1="50" x2="118" y2="50"></line>
+            </g>
+
+            <text class="svg-qr-label" x="74" y="148" text-anchor="middle">POINT CAMERA</text>
+
+            <!-- Dashed Connection Line + Link Pop Badge -->
+            <line class="svg-link-arrow qr-link-line" x1="126" y1="86" x2="180" y2="86" stroke-dasharray="24"></line>
+            <g class="qr-link-pill">
+              <rect class="svg-pill-bg" x="129" y="64" width="46" height="16" rx="8"></rect>
+              <text class="svg-pill-txt" x="152" y="74" text-anchor="middle">Open card</text>
+            </g>
+
+            <!-- Smartphone -->
+            <rect class="svg-phone-body" x="184" y="14" width="96" height="147" rx="15"></rect>
+            <rect class="svg-phone-screen" x="190" y="21" width="84" height="133" rx="10"></rect>
+
+            <g clip-path="url(#qrScreenClip)">
+              <!-- Camera Viewfinder Idle -->
+              <rect class="svg-cam-frame" x="190" y="21" width="84" height="133"></rect>
+              <path class="svg-bracket" d="M210 72v-10h10" stroke-width="1.5"></path>
+              <path class="svg-bracket" d="M244 62h10v10" stroke-width="1.5"></path>
+              <path class="svg-bracket" d="M210 96v10h10" stroke-width="1.5"></path>
+              <path class="svg-bracket" d="M244 106h10v-10" stroke-width="1.5"></path>
+              <rect class="svg-ui-bar" x="218" y="72" width="28" height="28" rx="3"></rect>
+              <rect class="svg-ui-bar" x="206" y="124" width="52" height="5" rx="2.5"></rect>
+
+              <!-- Mini Digital Business Card Reveal -->
+              <g class="qr-card-reveal">
+                <rect class="svg-mini-card" x="190" y="21" width="84" height="133" rx="10"></rect>
+                <rect class="svg-ui-bar-accent" x="206" y="34" width="52" height="5" rx="2.5"></rect>
+                <circle class="svg-avatar-skin" cx="232" cy="61" r="10"></circle>
+                <path class="svg-avatar-suit" d="M214 96c0-13 7-21 18-21s18 8 18 21v2h-36z"></path>
+                <path class="svg-avatar-shirt" d="M227 75h10l-5 13z"></path>
+                <text class="svg-mini-name" x="232" y="111" text-anchor="middle">John Curri</text>
+                <text class="svg-mini-role" x="232" y="119" text-anchor="middle">Space Coast Real Estate</text>
+                <g class="qr-cta-pulse">
+                  <rect class="svg-mini-cta" x="204" y="128" width="56" height="15" rx="7.5"></rect>
+                  <text class="svg-mini-cta-txt" x="232" y="137.5" text-anchor="middle">Save Contact</text>
+                </g>
+              </g>
+            </g>
+
+            <!-- Dynamic island -->
+            <rect class="svg-phone-island" x="220" y="24" width="24" height="5.5" rx="2.75"></rect>
+          </svg>
+        </div>
+
+        <div class="live-qr-card">
+          <div class="live-qr-frame">
+            <img src="./john-qr.svg" alt="QR code for John Curri's digital business card">
+          </div>
+          <div class="live-qr-meta">
+            <strong>Scan John's real QR code</strong>
+            <span>Opens this live card directly in any iPhone or Android camera — ideal for printed cards, flyers, and open houses.</span>
+          </div>
+        </div>
+
+        <div class="share-actions share-actions-two">
+          <button type="button" class="btn btn-sm" id="copyQrUrlBtn">Copy QR Link</button>
+          <a class="btn btn-sm" href="./john-qr.svg" download="john-curri-qr.svg">Download QR</a>
+        </div>
+      </section>
+    </div>
   </div>
 
   <script>
@@ -1492,6 +2363,100 @@
 
       idleVideo.play().catch(() => {});
       window.requestAnimationFrame(renderLoop);
+
+      /* NFC & QR Guide Modal */
+      const shareModalBtn = document.getElementById("shareModalBtn");
+      const shareModal = document.getElementById("shareModal");
+      const shareCloseBtn = document.getElementById("shareCloseBtn");
+      const tabNfc = document.getElementById("tabNfc");
+      const tabQr = document.getElementById("tabQr");
+      const panelNfc = document.getElementById("panelNfc");
+      const panelQr = document.getElementById("panelQr");
+      const copyNfcUrlBtn = document.getElementById("copyNfcUrlBtn");
+      const copyQrUrlBtn = document.getElementById("copyQrUrlBtn");
+
+      let lastFocusedEl = null;
+
+      function selectShareTab(which) {
+        const isNfc = which === "nfc";
+        tabNfc.setAttribute("aria-selected", isNfc ? "true" : "false");
+        tabQr.setAttribute("aria-selected", isNfc ? "false" : "true");
+        panelNfc.hidden = !isNfc;
+        panelQr.hidden = isNfc;
+      }
+
+      function openShareModal() {
+        lastFocusedEl = document.activeElement;
+        shareModal.hidden = false;
+        window.requestAnimationFrame(() => {
+          shareModal.classList.add("is-open");
+          shareCloseBtn.focus();
+        });
+      }
+
+      function closeShareModal() {
+        shareModal.classList.remove("is-open");
+        window.setTimeout(() => {
+          if (!shareModal.classList.contains("is-open")) {
+            shareModal.hidden = true;
+          }
+        }, 210);
+        if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+          lastFocusedEl.focus();
+        }
+      }
+
+      shareModalBtn.addEventListener("click", openShareModal);
+      shareCloseBtn.addEventListener("click", closeShareModal);
+      shareModal.addEventListener("click", (e) => {
+        if (e.target === shareModal) closeShareModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && shareModal.classList.contains("is-open")) {
+          closeShareModal();
+        }
+      });
+
+      tabNfc.addEventListener("click", () => selectShareTab("nfc"));
+      tabQr.addEventListener("click", () => selectShareTab("qr"));
+
+      function copyCardUrl(srcTag, btn, defaultLabel) {
+        const url = `${CARD_CONFIG.cardUrl}?src=${srcTag}`;
+        const finish = () => {
+          btn.textContent = "Copied!";
+          window.setTimeout(() => {
+            btn.textContent = defaultLabel;
+          }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(finish).catch(() => {
+            fallbackCopy(url);
+            finish();
+          });
+        } else {
+          fallbackCopy(url);
+          finish();
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+
+      copyNfcUrlBtn.addEventListener("click", () => {
+        copyCardUrl("nfc", copyNfcUrlBtn, "Copy NFC Link (?src=nfc)");
+      });
+      copyQrUrlBtn.addEventListener("click", () => {
+        copyCardUrl("qr", copyQrUrlBtn, "Copy QR Link");
+      });
     })();
   </script>
 </body>
