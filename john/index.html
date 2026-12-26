@@ -76,6 +76,15 @@
       --line-dark: rgba(238, 245, 242, 0.16);
       --line-light: rgba(17, 24, 21, 0.16);
       --white: #FFFFFF;
+      --icon-phone: #16A34A;
+      --icon-email: #EA4335;
+      --icon-web: #013E6A;
+      --icon-linkedin: #0A66C2;
+      --icon-ig-1: #F58529;
+      --icon-ig-2: #DD2A7B;
+      --icon-ig-3: #8134AF;
+      --icon-facebook: #1877F2;
+      --icon-shadow: 0 6px 16px rgba(17, 24, 21, 0.2);
     }
 
     *, *::before, *::after {
@@ -291,19 +300,6 @@
       color: var(--natural-ink-muted);
     }
 
-    body.mode-natural:not(.ar-active) .social-btn {
-      background-color: var(--natural-surface);
-      border-color: var(--natural-border);
-      color: var(--natural-ink);
-      box-shadow: none;
-    }
-
-    body.mode-natural:not(.ar-active) .social-btn:hover {
-      background-color: var(--natural-btn-hover);
-      border-color: var(--natural-accent);
-      color: var(--natural-accent);
-    }
-
     body.mode-natural:not(.ar-active) .speech-track {
       background-color: var(--natural-border);
     }
@@ -373,21 +369,21 @@
       mix-blend-mode: normal;
     }
 
-    /* Floating Social Icons rising from projector disc */
+    /* Floating Social Icons flanking John */
     .social-rail {
       position: absolute;
       right: 0;
       top: 22%;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
       z-index: 4;
     }
 
     .social-rail-left {
       right: auto;
       left: 0;
-      top: 28%;
+      top: 22%;
     }
 
     .social-btn {
@@ -396,25 +392,32 @@
       border-radius: 50%;
       display: grid;
       place-items: center;
-      color: var(--holo);
-      background-color: var(--surface);
-      border: 1px solid var(--border);
+      color: var(--white);
+      border: 2px solid var(--white);
       text-decoration: none;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: var(--shadow-float);
+      box-shadow: var(--icon-shadow);
       animation: floatBob 3.8s ease-in-out infinite;
-      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
     }
 
+    .social-phone { background-color: var(--icon-phone); }
+    .social-email { background-color: var(--icon-email); }
+    .social-web { background-color: var(--icon-web); }
+    .social-linkedin { background-color: var(--icon-linkedin); }
+    .social-instagram { background: linear-gradient(135deg, var(--icon-ig-1) 0%, var(--icon-ig-2) 52%, var(--icon-ig-3) 100%); }
+    .social-facebook { background-color: var(--icon-facebook); }
+
     .social-btn:nth-child(2) {
-      animation-delay: -1.4s;
+      animation-delay: -1.2s;
+    }
+
+    .social-btn:nth-child(3) {
+      animation-delay: -2.4s;
     }
 
     .social-btn:hover {
-      background-color: var(--holo-soft);
-      border-color: var(--holo);
-      transform: scale(1.08);
+      transform: scale(1.1);
+      filter: brightness(1.07);
     }
 
     @keyframes floatBob {
@@ -1222,33 +1225,45 @@
     <div class="notice" id="noticeBar" role="status" aria-live="polite"></div>
 
     <main class="stage-wrap" id="stageWrap">
-      <div class="social-rail social-rail-left" aria-label="Direct contact links">
-        <a class="social-btn" id="linkPhone" href="tel:+13215550192" aria-label="Call John Curri" title="Call">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <div class="social-rail social-rail-left" aria-label="Direct contact and website links">
+        <a class="social-btn social-phone" id="linkPhone" href="tel:+13215550192" aria-label="Call John Curri" title="Call">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
           </svg>
         </a>
-        <a class="social-btn" id="linkEmail" href="mailto:john@example.com" aria-label="Email John Curri" title="Email">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <a class="social-btn social-email" id="linkEmail" href="mailto:john@example.com" aria-label="Email John Curri" title="Email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
             <polyline points="22,6 12,13 2,6"></polyline>
           </svg>
         </a>
-      </div>
-
-      <div class="social-rail" aria-label="Web and social links">
-        <a class="social-btn" id="linkWeb" href="https://example.com" target="_blank" rel="noopener noreferrer" aria-label="Website" title="Website">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <a class="social-btn social-web" id="linkWeb" href="https://www.curriproperties.com/" target="_blank" rel="noopener noreferrer" aria-label="Curri Properties website" title="Website">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="2" y1="12" x2="22" y2="12"></line>
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
           </svg>
         </a>
-        <a class="social-btn" id="linkLinkedIn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      </div>
+
+      <div class="social-rail" aria-label="Social media links">
+        <a class="social-btn social-linkedin" id="linkLinkedIn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
             <rect x="2" y="9" width="4" height="12"></rect>
             <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+        <a class="social-btn social-instagram" id="linkInstagram" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a class="social-btn social-facebook" id="linkFacebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
           </svg>
         </a>
       </div>
@@ -1570,8 +1585,10 @@
         title: "Residential & Commercial Real Estate Specialist",
         phone: "+1-321-555-0192",
         email: "john@example.com",
-        website: "https://example.com",
+        website: "https://www.curriproperties.com/",
         linkedin: "https://linkedin.com",
+        instagram: "https://instagram.com",
+        facebook: "https://facebook.com",
         cardUrl: "https://b7series-cell.github.io/holo-cards/john/",
         vcardFile: "./john-curri.vcf",
         defaultHue: "#2EE6B0",
@@ -1592,6 +1609,8 @@
       document.getElementById("linkEmail").href = "mailto:" + CARD_CONFIG.email;
       document.getElementById("linkWeb").href = CARD_CONFIG.website;
       document.getElementById("linkLinkedIn").href = CARD_CONFIG.linkedin;
+      document.getElementById("linkInstagram").href = CARD_CONFIG.instagram;
+      document.getElementById("linkFacebook").href = CARD_CONFIG.facebook;
 
       const noticeBar = document.getElementById("noticeBar");
       function showNotice(msg) {
