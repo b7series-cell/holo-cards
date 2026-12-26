@@ -86,7 +86,7 @@
       --icon-facebook: #1877F2;
       --icon-shadow: 0 6px 16px rgba(17, 24, 21, 0.2);
       --cue-red: #DC2626;
-      --cue-red-glow: drop-shadow(0 2px 6px rgba(220, 38, 38, 0.42));
+      --cue-red-glow: drop-shadow(0 8px 18px rgba(220, 38, 38, 0.45));
     }
 
     *, *::before, *::after {
@@ -1189,28 +1189,53 @@
 
     .share-arrow-cue {
       position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      display: inline-flex;
-      align-items: center;
+      left: 50%;
+      bottom: calc(100% + 4px);
+      transform: translateX(-50%);
+      width: 112px;
+      height: 245px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
       color: var(--cue-red);
       filter: var(--cue-red-glow);
       pointer-events: none;
-      z-index: 2;
-      animation: arrowNudge 1.05s ease-in-out infinite;
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 25;
+      animation: arrowDropBounce 1.15s ease-in-out infinite;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    .share-arrow-cue svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .share-arrow-path {
+      fill: var(--cue-red);
+      stroke: var(--white);
+      stroke-width: 5;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      paint-order: stroke;
     }
 
     .share-arrow-cue.is-dismissed {
       opacity: 0;
       animation: none;
-      transform: translateY(-50%) translateX(10px) scale(0.85);
+      transform: translateX(-50%) translateY(16px) scale(0.86);
     }
 
-    @keyframes arrowNudge {
-      0%, 100% { transform: translateY(-50%) translateX(0); }
-      50% { transform: translateY(-50%) translateX(7px); }
+    @keyframes arrowDropBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(11px); }
+    }
+
+    @media (max-height: 700px) {
+      .share-arrow-cue {
+        width: 92px;
+        height: 195px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1362,8 +1387,8 @@
 
       <div class="share-btn-wrap">
         <span class="share-arrow-cue" id="shareArrowCue" aria-hidden="true">
-          <svg width="26" height="22" viewBox="0 0 28 24" fill="currentColor" aria-hidden="true">
-            <path d="M2 9.5h15.2l-5.3-5.3a1.5 1.5 0 0 1 2.12-2.12l7.88 7.88a1.5 1.5 0 0 1 0 2.12l-7.88 7.88a1.5 1.5 0 0 1-2.12-2.12l5.3-5.3H2a1.5 1.5 0 0 1 0-3z"></path>
+          <svg viewBox="0 0 120 240" aria-hidden="true">
+            <path class="share-arrow-path" d="M62 12 C74 58, 72 114, 70 166 L98 158 C103 156, 107 162, 103 167 L65 228 C62 233, 55 233, 52 228 L17 167 C13 162, 17 156, 22 158 L48 166 C50 112, 50 58, 42 16 C40 9, 60 5, 62 12 Z"></path>
           </svg>
         </span>
         <button type="button" class="btn btn-share-guide" id="shareModalBtn" aria-haspopup="dialog" aria-controls="shareModal">
