@@ -136,15 +136,53 @@
     /* Top Identity Header */
     .card-header {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      padding: 9px 13px;
       border-radius: var(--radius-sm);
       background-color: var(--surface);
       border: 1px solid var(--border-soft);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      border-radius: 6px;
+      flex-shrink: 1;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: 46px;
+      width: auto;
+      max-width: 190px;
+      object-fit: contain;
+    }
+
+    .brand-logo-navy { display: none; }
+    .brand-logo-white { display: block; }
+
+    body.mode-natural:not(.ar-active) .brand-logo-navy { display: block; }
+    body.mode-natural:not(.ar-active) .brand-logo-white { display: none; }
+
+    .header-divider {
+      height: 1px;
+      background-color: var(--border-soft);
+    }
+
+    body.mode-natural:not(.ar-active) .header-divider {
+      background-color: var(--natural-border);
     }
 
     .id-block {
@@ -225,7 +263,7 @@
     .stage-wrap {
       position: relative;
       flex: 1;
-      min-height: 410px;
+      min-height: 360px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -235,7 +273,7 @@
 
     .holo-mover {
       position: relative;
-      width: min(100%, calc(60svh * 544 / 960), 340px);
+      width: min(100%, calc(56svh * 544 / 960), 330px);
       aspect-ratio: 544 / 960;
       display: flex;
       align-items: center;
@@ -1222,15 +1260,22 @@
 
   <div class="card-shell">
     <header class="card-header">
+      <div class="header-top">
+        <a class="brand-link" href="https://www.curriproperties.com/" target="_blank" rel="noopener noreferrer" aria-label="Realty World Curri Properties website">
+          <img class="brand-logo brand-logo-navy" src="./curri-logo-navy.png" alt="Realty World Curri Properties">
+          <img class="brand-logo brand-logo-white" src="./curri-logo-white.png" alt="Realty World Curri Properties">
+        </a>
+        <div class="hue-pills" role="group" aria-label="Hologram color and natural mode">
+          <button type="button" class="hue-btn hue-natural" data-mode="natural" data-hue="#EEF5F2" aria-pressed="true" aria-label="Natural full-color mode" title="Natural full color"></button>
+          <button type="button" class="hue-btn hue-mint" data-mode="hologram" data-hue="#2EE6B0" aria-pressed="false" aria-label="Mint green hologram" title="Mint green hologram"></button>
+          <button type="button" class="hue-btn hue-cyan" data-mode="hologram" data-hue="#38BDF8" aria-pressed="false" aria-label="Ice cyan hologram" title="Ice cyan hologram"></button>
+          <button type="button" class="hue-btn hue-gold" data-mode="hologram" data-hue="#F59E0B" aria-pressed="false" aria-label="Gold hologram" title="Gold hologram"></button>
+        </div>
+      </div>
+      <div class="header-divider" aria-hidden="true"></div>
       <div class="id-block">
         <h1 class="id-name" id="cardName">John Curri</h1>
         <p class="id-role" id="cardRole">Residential &amp; Commercial Real Estate · Space Coast</p>
-      </div>
-      <div class="hue-pills" role="group" aria-label="Hologram color and natural mode">
-        <button type="button" class="hue-btn hue-natural" data-mode="natural" data-hue="#EEF5F2" aria-pressed="true" aria-label="Natural full-color mode" title="Natural full color"></button>
-        <button type="button" class="hue-btn hue-mint" data-mode="hologram" data-hue="#2EE6B0" aria-pressed="false" aria-label="Mint green hologram" title="Mint green hologram"></button>
-        <button type="button" class="hue-btn hue-cyan" data-mode="hologram" data-hue="#38BDF8" aria-pressed="false" aria-label="Ice cyan hologram" title="Ice cyan hologram"></button>
-        <button type="button" class="hue-btn hue-gold" data-mode="hologram" data-hue="#F59E0B" aria-pressed="false" aria-label="Gold hologram" title="Gold hologram"></button>
       </div>
     </header>
 
