@@ -85,6 +85,8 @@
       --icon-ig-3: #8134AF;
       --icon-facebook: #1877F2;
       --icon-shadow: 0 6px 16px rgba(17, 24, 21, 0.2);
+      --cue-red: #DC2626;
+      --cue-red-glow: drop-shadow(0 2px 6px rgba(220, 38, 38, 0.42));
     }
 
     *, *::before, *::after {
@@ -1175,9 +1177,46 @@
       grid-template-columns: 1fr 1fr;
     }
 
+    .share-btn-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .share-btn-wrap .btn-share-guide {
+      width: 100%;
+    }
+
+    .share-arrow-cue {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      color: var(--cue-red);
+      filter: var(--cue-red-glow);
+      pointer-events: none;
+      z-index: 2;
+      animation: arrowNudge 1.05s ease-in-out infinite;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .share-arrow-cue.is-dismissed {
+      opacity: 0;
+      animation: none;
+      transform: translateY(-50%) translateX(10px) scale(0.85);
+    }
+
+    @keyframes arrowNudge {
+      0%, 100% { transform: translateY(-50%) translateX(0); }
+      50% { transform: translateY(-50%) translateX(7px); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .social-btn,
       .btn-save.is-cue,
+      .share-arrow-cue,
       .nfc-card-group,
       .nfc-wave-1,
       .nfc-wave-2,
@@ -1321,17 +1360,24 @@
         <span id="saveContactLabel">Save Contact</span>
       </button>
 
-      <button type="button" class="btn btn-share-guide" id="shareModalBtn" aria-haspopup="dialog" aria-controls="shareModal">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="7" height="7"></rect>
-          <rect x="14" y="3" width="7" height="7"></rect>
-          <rect x="3" y="14" width="7" height="7"></rect>
-          <path d="M14 14h3v3h-3z"></path>
-          <path d="M20 14v7"></path>
-          <path d="M14 20h3"></path>
-        </svg>
-        <span>Share · NFC &amp; QR Guide</span>
-      </button>
+      <div class="share-btn-wrap">
+        <span class="share-arrow-cue" id="shareArrowCue" aria-hidden="true">
+          <svg width="26" height="22" viewBox="0 0 28 24" fill="currentColor" aria-hidden="true">
+            <path d="M2 9.5h15.2l-5.3-5.3a1.5 1.5 0 0 1 2.12-2.12l7.88 7.88a1.5 1.5 0 0 1 0 2.12l-7.88 7.88a1.5 1.5 0 0 1-2.12-2.12l5.3-5.3H2a1.5 1.5 0 0 1 0-3z"></path>
+          </svg>
+        </span>
+        <button type="button" class="btn btn-share-guide" id="shareModalBtn" aria-haspopup="dialog" aria-controls="shareModal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M20 14v7"></path>
+            <path d="M14 20h3"></path>
+          </svg>
+          <span>Share · NFC &amp; QR Guide</span>
+        </button>
+      </div>
 
       <p class="footer-note">No app or login required · Tap Save Contact to keep this card</p>
     </footer>
@@ -2357,6 +2403,7 @@
 
       /* NFC & QR Guide Modal */
       const shareModalBtn = document.getElementById("shareModalBtn");
+      const shareArrowCue = document.getElementById("shareArrowCue");
       const shareModal = document.getElementById("shareModal");
       const shareCloseBtn = document.getElementById("shareCloseBtn");
       const tabNfc = document.getElementById("tabNfc");
@@ -2377,6 +2424,10 @@
       }
 
       function openShareModal() {
+        if (shareArrowCue && !shareArrowCue.classList.contains("is-dismissed")) {
+          shareArrowCue.classList.add("is-dismissed");
+          window.setTimeout(() => { shareArrowCue.hidden = true; }, 230);
+        }
         lastFocusedEl = document.activeElement;
         shareModal.hidden = false;
         window.requestAnimationFrame(() => {
