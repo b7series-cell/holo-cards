@@ -32,6 +32,16 @@
       --shadow-natural: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.52));
       --floor-shadow: rgba(0, 0, 0, 0.36);
 
+      --natural-bg: #FFFFFF;
+      --natural-surface: rgba(246, 248, 247, 0.94);
+      --natural-ink: #111815;
+      --natural-ink-muted: #4D5954;
+      --natural-border: rgba(17, 24, 21, 0.14);
+      --natural-btn-hover: #E9EFEC;
+      --natural-accent: #0D9471;
+      --natural-floor-shadow: rgba(17, 24, 21, 0.14);
+      --natural-shadow: drop-shadow(0 8px 18px rgba(17, 24, 21, 0.14));
+
       --warn-bg: rgba(245, 158, 11, 0.14);
       --warn-border: rgba(245, 158, 11, 0.42);
       --warn-ink: #FCD34D;
@@ -202,10 +212,8 @@
 
     .holo-mover {
       position: relative;
-      width: 100%;
-      max-width: 340px;
+      width: min(100%, calc(60svh * 544 / 960), 340px);
       aspect-ratio: 544 / 960;
-      max-height: 62svh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -224,12 +232,82 @@
     .holo-canvas {
       width: 100%;
       height: 100%;
+      object-fit: contain;
       display: block;
       filter: drop-shadow(0 0 18px var(--holo-glow));
     }
 
+    body.mode-natural:not(.ar-active) {
+      background: var(--natural-bg);
+      color: var(--natural-ink);
+    }
+
+    body.mode-natural:not(.ar-active) .card-header,
+    body.mode-natural:not(.ar-active) .ar-controls {
+      background-color: var(--natural-surface);
+      border-color: var(--natural-border);
+    }
+
+    body.mode-natural:not(.ar-active) .id-name {
+      color: var(--natural-ink);
+    }
+
+    body.mode-natural:not(.ar-active) .id-role,
+    body.mode-natural:not(.ar-active) .speech-time,
+    body.mode-natural:not(.ar-active) .footer-note,
+    body.mode-natural:not(.ar-active) .ar-scale-wrap {
+      color: var(--natural-ink-muted);
+    }
+
+    body.mode-natural:not(.ar-active) .hue-btn[aria-pressed="true"] {
+      border-color: var(--natural-ink);
+    }
+
+    body.mode-natural:not(.ar-active) .social-btn {
+      background-color: var(--natural-surface);
+      border-color: var(--natural-border);
+      color: var(--natural-ink);
+      box-shadow: none;
+    }
+
+    body.mode-natural:not(.ar-active) .social-btn:hover {
+      background-color: var(--natural-btn-hover);
+      border-color: var(--natural-accent);
+      color: var(--natural-accent);
+    }
+
+    body.mode-natural:not(.ar-active) .speech-track {
+      background-color: var(--natural-border);
+    }
+
+    body.mode-natural:not(.ar-active) .speech-fill {
+      background-color: var(--natural-accent);
+    }
+
+    body.mode-natural:not(.ar-active) .btn:not(.btn-save) {
+      background-color: var(--natural-surface);
+      border-color: var(--natural-border);
+      color: var(--natural-ink);
+    }
+
+    body.mode-natural:not(.ar-active) .btn:not(.btn-save):hover {
+      background-color: var(--natural-btn-hover);
+      border-color: var(--natural-accent);
+    }
+
+    body.mode-natural:not(.ar-active) .btn-hear {
+      border-color: var(--natural-accent);
+      color: var(--natural-accent);
+    }
+
+    body.mode-natural:not(.ar-active) .btn-hear.is-playing {
+      background-color: var(--natural-accent);
+      border-color: var(--natural-accent);
+      color: var(--natural-bg);
+    }
+
     body.mode-natural .holo-canvas {
-      filter: var(--shadow-natural);
+      filter: var(--natural-shadow);
     }
 
     /* Hidden source videos driving the canvas */
@@ -544,7 +622,7 @@
       </div>
 
       <div class="holo-mover" id="holoMover">
-        <canvas id="holoCanvas" class="holo-canvas" width="380" height="670"></canvas>
+        <canvas id="holoCanvas" class="holo-canvas" width="374" height="660"></canvas>
         <video id="idleVideo" class="src-video is-active" src="./idle.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
         <video id="greetVideo" class="src-video" src="./greeting.mp4" playsinline webkit-playsinline preload="auto"></video>
       </div>
@@ -880,8 +958,8 @@
       const canvas = document.getElementById("holoCanvas");
       const ctx = canvas.getContext("2d");
 
-      const sampleW = 156;
-      const sampleH = 276;
+      const sampleW = 153;
+      const sampleH = 270;
       const offscreen = document.createElement("canvas");
       offscreen.width = sampleW;
       offscreen.height = sampleH;
@@ -893,6 +971,7 @@
       const natCtx = natOffscreen.getContext("2d", { willReadFrequently: true });
 
       const floorShadowColor = getComputedStyle(document.documentElement).getPropertyValue("--floor-shadow").trim();
+      const naturalFloorShadowColor = getComputedStyle(document.documentElement).getPropertyValue("--natural-floor-shadow").trim();
 
       const dust = Array.from({ length: 24 }, (_, i) => ({
         x: ((i * 53) % 100) / 100,
@@ -977,7 +1056,7 @@
 
           // Soft neutral contact shadow beneath shoes
           ctx.save();
-          ctx.fillStyle = floorShadowColor;
+          ctx.fillStyle = document.body.classList.contains("ar-active") ? floorShadowColor : naturalFloorShadowColor;
           ctx.beginPath();
           ctx.ellipse(w * 0.5, h - 26, 78, 12, 0, 0, Math.PI * 2);
           ctx.fill();
