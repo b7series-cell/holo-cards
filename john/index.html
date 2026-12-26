@@ -136,10 +136,11 @@
     /* Top Identity Header */
     .card-header {
       display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 6px;
-      padding: 9px 13px;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
       border-radius: var(--radius-sm);
       background-color: var(--surface);
       border: 1px solid var(--border-soft);
@@ -147,25 +148,19 @@
       -webkit-backdrop-filter: blur(10px);
     }
 
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
     .brand-link {
       display: inline-flex;
       align-items: center;
+      justify-content: flex-end;
       text-decoration: none;
       border-radius: 6px;
-      flex-shrink: 1;
-      min-width: 0;
+      flex-shrink: 0;
     }
 
     .brand-logo {
-      height: 48px;
+      height: 44px;
       width: auto;
-      max-width: 240px;
+      max-width: 145px;
       object-fit: contain;
     }
 
@@ -175,18 +170,10 @@
     body.mode-natural:not(.ar-active) .brand-logo-navy { display: block; }
     body.mode-natural:not(.ar-active) .brand-logo-white { display: none; }
 
-    .header-divider {
-      height: 1px;
-      background-color: var(--border-soft);
-    }
-
-    body.mode-natural:not(.ar-active) .header-divider {
-      background-color: var(--natural-border);
-    }
-
     .id-block {
       min-width: 0;
-      text-align: center;
+      flex: 1;
+      text-align: left;
     }
 
     .id-name {
@@ -203,9 +190,9 @@
       font-size: 0.78rem;
       color: var(--ink-muted);
       line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
     }
 
     /* Non-blocking notice (file:// fallback or AR HTTPS note) */
@@ -229,7 +216,7 @@
     .stage-wrap {
       position: relative;
       flex: 1;
-      min-height: 360px;
+      min-height: 390px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -239,7 +226,7 @@
 
     .holo-mover {
       position: relative;
-      width: min(100%, calc(56svh * 544 / 960), 330px);
+      width: min(100%, calc(58svh * 544 / 960), 340px);
       aspect-ratio: 544 / 960;
       display: flex;
       align-items: center;
@@ -1222,17 +1209,14 @@
 
   <div class="card-shell">
     <header class="card-header">
-      <div class="header-top">
-        <a class="brand-link" href="https://www.curriproperties.com/" target="_blank" rel="noopener noreferrer" aria-label="Realty World Curri Properties website">
-          <img class="brand-logo brand-logo-navy" src="./curri-logo-navy.png" alt="Realty World Curri Properties">
-          <img class="brand-logo brand-logo-white" src="./curri-logo-white.png" alt="Realty World Curri Properties">
-        </a>
-      </div>
-      <div class="header-divider" aria-hidden="true"></div>
       <div class="id-block">
         <h1 class="id-name" id="cardName">John Curri</h1>
         <p class="id-role" id="cardRole">Residential &amp; Commercial Real Estate · Space Coast</p>
       </div>
+      <a class="brand-link" href="https://www.curriproperties.com/" target="_blank" rel="noopener noreferrer" aria-label="Realty World Curri Properties website">
+        <img class="brand-logo brand-logo-navy" src="./curri-logo-navy.png" alt="Realty World Curri Properties">
+        <img class="brand-logo brand-logo-white" src="./curri-logo-white.png" alt="Realty World Curri Properties">
+      </a>
     </header>
 
     <div class="notice" id="noticeBar" role="status" aria-live="polite"></div>
