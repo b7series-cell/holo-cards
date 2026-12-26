@@ -227,6 +227,24 @@
 
     body.ar-active.ar-locked .holo-mover {
       cursor: default;
+      transition: opacity 0.16s ease;
+    }
+
+    #arLockBtn[aria-pressed="true"] {
+      background-color: var(--holo);
+      border-color: var(--holo);
+      color: var(--bg-bottom);
+    }
+
+    body.mode-natural #arLockBtn[aria-pressed="true"] {
+      background-color: var(--natural-accent);
+      border-color: var(--natural-accent);
+      color: var(--natural-bg);
+    }
+
+    #arScale:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .holo-canvas {
@@ -644,7 +662,7 @@
         Size
         <input type="range" id="arScale" min="0.55" max="1.6" step="0.05" value="1">
       </label>
-      <button type="button" class="btn btn-sm" id="arLockBtn" aria-pressed="false">Lock me here</button>
+      <button type="button" class="btn btn-sm" id="arLockBtn" aria-pressed="false">Lock John here</button>
       <button type="button" class="btn btn-sm" id="arExitBtn">Exit AR</button>
     </div>
 
@@ -874,18 +892,112 @@
       const arLockBtn = document.getElementById("arLockBtn");
       const arExitBtn = document.getElementById("arExitBtn");
       const holoMover = document.getElementById("holoMover");
+      const stageWrap = document.getElementById("stageWrap");
+
+      const lockLabelUnlocked = `Lock ${CARD_CONFIG.first} here`;
+      arLockBtn.textContent = lockLabelUnlocked;
 
       let arStream = null;
       let arLocked = false;
       let posX = 0;
       let posY = 0;
+      let renderX = 0;
+      let renderY = 0;
       let scaleVal = 1;
       let dragging = false;
       let dragStartX = 0;
       let dragStartY = 0;
 
-      function applyTransform() {
-        holoMover.style.transform = `translate(${posX}px, ${posY}px) scale(${scaleVal})`;
+      /* W3C Z-X'-Y'' device orientation math (gimbal-lock-free on upright phones) */
+      const DEG2RAD = Math.PI / 180;
+      let latestR = null;
+      let hasGyroData = false;
+      let anchorWorld = null;
+      let pendingAnchor = false;
+      let arFocalPx = 650;
+
+      function rotMatrixFromEuler(alphaDeg, betaDeg, gammaDeg) {
+        const a = (alphaDeg || 0) * DEG2RAD;
+        const b = (betaDeg || 0) * DEG2RAD;
+        const g = (gammaDeg || 0) * DEG2RAD;
+        const cA = Math.cos(a), sA = Math.sin(a);
+        const cB = Math.cos(b), sB = Math.sin(b);
+        const cG = Math.cos(g), sG = Math.sin(g);
+        return [
+          [cA * cG - sA * sB * sG, -sA * cB, cA * sG + sA * sB * cG],
+          [sA * cG + cA * sB * sG,  cA * cB, sA * sG - cA * sB * cG],
+          [-cB * sG,                     sB,                cB * cG]
+        ];
+      }
+
+      function mulMatVec(R, v) {
+        return [
+          R[0][0] * v[0] + R[0][1] * v[1] + R[0][2] * v[2],
+          R[1][0] * v[0] + R[1][1] * v[1] + R[1][2] * v[2],
+          R[2][0] * v[0] + R[2][1] * v[1] + R[2][2] * v[2]
+        ];
+      }
+
+      function mulMatTVec(R, v) {
+        return [
+          R[0][0] * v[0] + R[1][0] * v[1] + R[2][0] * v[2],
+          R[0][1] * v[0] + R[1][1] * v[1] + R[2][1] * v[2],
+          R[0][2] * v[0] + R[1][2] * v[1] + R[2][2] * v[2]
+        ];
+      }
+
+      function normalizeVec(v) {
+        const len = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) || 1;
+        return [v[0] / len, v[1] / len, v[2] / len];
+      }
+
+      function computeFocalPx() {
+        return window.innerHeight / (2 * Math.tan((62 * DEG2RAD) / 2));
+      }
+
+      function captureAnchorFromCurrentPos() {
+        arFocalPx = computeFocalPx();
+        const rayDev = normalizeVec([posX / arFocalPx, -posY / arFocalPx, -1]);
+        anchorWorld = mulMatVec(latestR, rayDev);
+        renderX = posX;
+        renderY = posY;
+        pendingAnchor = false;
+      }
+
+      function onDeviceOrientation(e) {
+        if (e.alpha === null && e.beta === null && e.gamma === null) return;
+        hasGyroData = true;
+        latestR = rotMatrixFromEuler(e.alpha, e.beta, e.gamma);
+        if (pendingAnchor && arLocked) {
+          captureAnchorFromCurrentPos();
+          showNotice(`${CARD_CONFIG.first} is locked to this spot — pan your phone to look around.`);
+        }
+      }
+
+      function clearNotice() {
+        noticeBar.classList.remove("is-visible");
+        noticeBar.textContent = "";
+      }
+
+      function applyTransform(tx, ty) {
+        const x = tx !== undefined ? tx : posX;
+        const y = ty !== undefined ? ty : posY;
+        holoMover.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${scaleVal})`;
+      }
+
+      function updateLockedAnchor() {
+        if (!arLocked || !document.body.classList.contains("ar-active") || !anchorWorld || !latestR) return;
+        const cam = mulMatTVec(latestR, anchorWorld);
+        if (-cam[2] > 0.15) {
+          const targetX = (cam[0] / -cam[2]) * arFocalPx;
+          const targetY = (-cam[1] / -cam[2]) * arFocalPx;
+          renderX += (targetX - renderX) * 0.35;
+          renderY += (targetY - renderY) * 0.35;
+          holoMover.style.opacity = "1";
+          applyTransform(renderX, renderY);
+        } else {
+          holoMover.style.opacity = "0";
+        }
       }
 
       async function stopAR() {
@@ -893,15 +1005,25 @@
           arStream.getTracks().forEach((t) => t.stop());
           arStream = null;
         }
+        window.removeEventListener("deviceorientation", onDeviceOrientation);
         arCamera.srcObject = null;
         document.body.classList.remove("ar-active", "ar-locked");
         arLocked = false;
+        anchorWorld = null;
+        pendingAnchor = false;
+        latestR = null;
+        hasGyroData = false;
+        arScale.disabled = false;
         arLockBtn.setAttribute("aria-pressed", "false");
-        arLockBtn.textContent = "Lock me here";
+        arLockBtn.textContent = lockLabelUnlocked;
+        holoMover.style.opacity = "1";
         posX = 0;
         posY = 0;
+        renderX = 0;
+        renderY = 0;
         scaleVal = 1;
         arScale.value = "1";
+        clearNotice();
         applyTransform();
       }
 
@@ -922,6 +1044,8 @@
           arCamera.srcObject = arStream;
           await arCamera.play();
           document.body.classList.add("ar-active");
+          arFocalPx = computeFocalPx();
+          window.addEventListener("deviceorientation", onDeviceOrientation);
         } catch (err) {
           showNotice("Camera permission was blocked or unavailable on this device.");
         }
@@ -929,11 +1053,53 @@
 
       arExitBtn.addEventListener("click", stopAR);
 
-      arLockBtn.addEventListener("click", () => {
-        arLocked = !arLocked;
-        document.body.classList.toggle("ar-locked", arLocked);
-        arLockBtn.setAttribute("aria-pressed", String(arLocked));
-        arLockBtn.textContent = arLocked ? "Unlock position" : "Lock me here";
+      arLockBtn.addEventListener("click", async () => {
+        if (!arLocked) {
+          // Request iOS 13+ Safari motion permission inside user gesture
+          if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+            try {
+              const perm = await DeviceOrientationEvent.requestPermission();
+              if (perm !== "granted") {
+                showNotice("Motion permission denied — position locked on screen only. Enable Motion & Orientation Access in Safari settings for room anchoring.");
+              } else {
+                window.removeEventListener("deviceorientation", onDeviceOrientation);
+                window.addEventListener("deviceorientation", onDeviceOrientation);
+              }
+            } catch (err) {
+              showNotice("Could not request motion sensor permission on this device.");
+            }
+          }
+
+          arLocked = true;
+          document.body.classList.add("ar-locked");
+          arLockBtn.setAttribute("aria-pressed", "true");
+          arLockBtn.textContent = "Locked · Unlock";
+          arScale.disabled = true;
+
+          if (hasGyroData && latestR) {
+            captureAnchorFromCurrentPos();
+            showNotice(`${CARD_CONFIG.first} is locked to this spot — pan your phone to look around.`);
+          } else {
+            pendingAnchor = true;
+            showNotice("Position locked on screen (pan-to-anchor uses mobile motion sensors).");
+          }
+        } else {
+          // Unlock: keep John where he is right now so user can adjust smoothly
+          if (anchorWorld && latestR) {
+            posX = renderX;
+            posY = renderY;
+          }
+          arLocked = false;
+          anchorWorld = null;
+          pendingAnchor = false;
+          document.body.classList.remove("ar-locked");
+          arLockBtn.setAttribute("aria-pressed", "false");
+          arLockBtn.textContent = lockLabelUnlocked;
+          arScale.disabled = false;
+          holoMover.style.opacity = "1";
+          applyTransform(posX, posY);
+          clearNotice();
+        }
       });
 
       arScale.addEventListener("input", () => {
@@ -941,23 +1107,25 @@
         applyTransform();
       });
 
-      holoMover.addEventListener("pointerdown", (e) => {
+      /* Allow dragging anywhere inside stageWrap while unlocked in AR */
+      stageWrap.addEventListener("pointerdown", (e) => {
         if (!document.body.classList.contains("ar-active") || arLocked) return;
+        if (e.target.closest("a, button")) return;
         dragging = true;
         dragStartX = e.clientX - posX;
         dragStartY = e.clientY - posY;
-        holoMover.setPointerCapture(e.pointerId);
+        stageWrap.setPointerCapture(e.pointerId);
       });
 
-      holoMover.addEventListener("pointermove", (e) => {
+      stageWrap.addEventListener("pointermove", (e) => {
         if (!dragging) return;
         posX = e.clientX - dragStartX;
         posY = e.clientY - dragStartY;
         applyTransform();
       });
 
-      holoMover.addEventListener("pointerup", () => { dragging = false; });
-      holoMover.addEventListener("pointercancel", () => { dragging = false; });
+      stageWrap.addEventListener("pointerup", () => { dragging = false; });
+      stageWrap.addEventListener("pointercancel", () => { dragging = false; });
 
       /* Real-Time Hologram Dot-Matrix & Natural Full-Color Canvas Renderer */
       const canvas = document.getElementById("holoCanvas");
@@ -1316,6 +1484,7 @@
           }
         }
 
+        updateLockedAnchor();
         window.requestAnimationFrame(renderLoop);
       }
 
