@@ -137,11 +137,11 @@
       min-height: 100svh;
       max-width: 480px;
       margin: 0 auto;
-      padding: 14px 16px 20px;
+      padding: 10px 14px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     /* Top Identity Header */
@@ -206,46 +206,6 @@
       text-overflow: clip;
     }
 
-    /* Small circular fabric-pattern outfit swatches under John's name */
-    .outfit-swatches {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 7px;
-      flex-wrap: wrap;
-    }
-
-    .outfit-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      padding: 0;
-      overflow: hidden;
-      border: 2px solid var(--border-soft);
-      background-color: var(--surface-solid);
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .outfit-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .outfit-btn:hover {
-      transform: scale(1.12);
-      border-color: var(--holo);
-    }
-
-    .outfit-btn[aria-pressed="true"] {
-      border-color: var(--holo);
-      box-shadow: 0 0 0 2px var(--surface-solid), 0 0 0 3.5px var(--holo);
-      transform: scale(1.1);
-    }
-
     /* Non-blocking notice (file:// fallback or AR HTTPS note) */
     .notice {
       display: none;
@@ -267,7 +227,7 @@
     .stage-wrap {
       position: relative;
       flex: 1;
-      min-height: 390px;
+      min-height: 280px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -277,7 +237,7 @@
 
     .holo-mover {
       position: relative;
-      width: min(100%, calc(58svh * 544 / 960), 340px);
+      width: min(100%, calc(50svh * 544 / 960), 315px);
       aspect-ratio: 544 / 960;
       display: flex;
       align-items: center;
@@ -543,18 +503,18 @@
     .action-dock {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       z-index: 5;
     }
 
     .dock-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
     }
 
     .btn {
-      min-height: 48px;
+      min-height: 44px;
       border-radius: var(--radius-pill);
       font-family: var(--font-sans);
       font-size: 0.92rem;
@@ -602,7 +562,7 @@
 
     /* Primary Save Contact CTA — glows when John says "tap save contact right down here" */
     .btn-save {
-      min-height: 54px;
+      min-height: 48px;
       font-size: 1rem;
       background-color: var(--cta-bg);
       border-color: var(--cta-bg);
@@ -641,7 +601,7 @@
 
     /* Trigger button for NFC & QR Guide */
     .btn-share-guide {
-      min-height: 42px;
+      min-height: 38px;
       font-size: 0.86rem;
       font-weight: 600;
       background-color: transparent;
@@ -1235,8 +1195,8 @@
       left: 50%;
       bottom: calc(100% + 4px);
       transform: translateX(-50%);
-      width: 112px;
-      height: 245px;
+      width: 100px;
+      height: 215px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -1274,10 +1234,10 @@
       50% { transform: translateX(-50%) translateY(11px); }
     }
 
-    @media (max-height: 700px) {
+    @media (max-height: 760px) {
       .share-arrow-cue {
-        width: 92px;
-        height: 195px;
+        width: 86px;
+        height: 180px;
       }
     }
 
@@ -1322,26 +1282,6 @@
       <div class="id-block">
         <h1 class="id-name" id="cardName">John Curri</h1>
         <p class="id-role" id="cardRole">Residential &amp; Commercial Real Estate · Space Coast</p>
-        <div class="outfit-swatches" id="outfitSwatches" role="group" aria-label="Choose John's outfit">
-          <button type="button" class="outfit-btn" data-outfit="suit" aria-pressed="true" aria-label="Charcoal Suit outfit" title="Charcoal Suit">
-            <img src="./outfits/swatch-suit.jpg" alt="">
-          </button>
-          <button type="button" class="outfit-btn" data-outfit="tweed-burgundy" aria-pressed="false" aria-label="Tweed and Burgundy outfit" title="Tweed &amp; Burgundy">
-            <img src="./outfits/swatch-tweed-burgundy.jpg" alt="">
-          </button>
-          <button type="button" class="outfit-btn" data-outfit="navy-paisley" aria-pressed="false" aria-label="Navy and Paisley outfit" title="Navy &amp; Paisley">
-            <img src="./outfits/swatch-navy-paisley.jpg" alt="">
-          </button>
-          <button type="button" class="outfit-btn" data-outfit="red-paisley" aria-pressed="false" aria-label="Red Paisley outfit" title="Red Paisley">
-            <img src="./outfits/swatch-red-paisley.jpg" alt="">
-          </button>
-          <button type="button" class="outfit-btn" data-outfit="lemon" aria-pressed="false" aria-label="Lemon Print outfit" title="Lemon Print">
-            <img src="./outfits/swatch-lemon.jpg" alt="">
-          </button>
-          <button type="button" class="outfit-btn" data-outfit="grey-tweed" aria-pressed="false" aria-label="Grey Tweed outfit" title="Grey Tweed">
-            <img src="./outfits/swatch-grey-tweed.jpg" alt="">
-          </button>
-        </div>
       </div>
       <a class="brand-link" href="https://www.curriproperties.com/" target="_blank" rel="noopener noreferrer" aria-label="Realty World Curri Properties website">
         <img class="brand-logo brand-logo-navy" src="./curri-logo-navy.png" alt="Realty World Curri Properties">
@@ -1397,8 +1337,8 @@
 
       <div class="holo-mover" id="holoMover">
         <canvas id="holoCanvas" class="holo-canvas" width="374" height="660"></canvas>
-        <video id="idleVideo" class="src-video is-active" src="./idle.mp4?v=5" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
-        <video id="greetVideo" class="src-video" src="./greeting.mp4?v=5" playsinline webkit-playsinline preload="auto"></video>
+        <video id="idleVideo" class="src-video is-active" src="./outfits/navy-paisley-idle.mp4?v=1" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+        <video id="greetVideo" class="src-video" src="./outfits/navy-paisley-greeting.mp4?v=1" playsinline webkit-playsinline preload="auto"></video>
       </div>
     </main>
 
@@ -1728,39 +1668,7 @@
         defaultHue: "#2EE6B0",
         /* Exact GPU Whisper timestamps from raw/john-greeting-v2.words.json: "tap save contact right down here" */
         saveContactCueStart: 7.55,
-        saveContactCueEnd: 9.45,
-        outfits: {
-          "suit": {
-            label: "Charcoal Suit",
-            idle: "./idle.mp4?v=5",
-            greeting: "./greeting.mp4?v=5"
-          },
-          "tweed-burgundy": {
-            label: "Tweed & Burgundy",
-            idle: "./outfits/tweed-burgundy-idle.mp4?v=1",
-            greeting: "./outfits/tweed-burgundy-greeting.mp4?v=1"
-          },
-          "navy-paisley": {
-            label: "Navy & Paisley",
-            idle: "./outfits/navy-paisley-idle.mp4?v=1",
-            greeting: "./outfits/navy-paisley-greeting.mp4?v=1"
-          },
-          "red-paisley": {
-            label: "Red Paisley",
-            idle: "./outfits/red-paisley-idle.mp4?v=1",
-            greeting: "./outfits/red-paisley-greeting.mp4?v=1"
-          },
-          "lemon": {
-            label: "Lemon Print",
-            idle: "./outfits/lemon-idle.mp4?v=1",
-            greeting: "./outfits/lemon-greeting.mp4?v=1"
-          },
-          "grey-tweed": {
-            label: "Grey Tweed",
-            idle: "./outfits/grey-tweed-idle.mp4?v=1",
-            greeting: "./outfits/grey-tweed-greeting.mp4?v=1"
-          }
-        }
+        saveContactCueEnd: 9.45
       };
 
       const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1820,30 +1728,6 @@
       const saveContactLabel = document.getElementById("saveContactLabel");
 
       let isGreeting = false;
-      let currentOutfit = "suit";
-
-      function selectOutfit(slug) {
-        const cfg = CARD_CONFIG.outfits[slug];
-        if (!cfg || slug === currentOutfit) return;
-        currentOutfit = slug;
-        document.querySelectorAll(".outfit-btn").forEach((btn) => {
-          btn.setAttribute("aria-pressed", btn.getAttribute("data-outfit") === slug ? "true" : "false");
-        });
-        if (isGreeting) {
-          switchToIdle();
-        }
-        idleVideo.src = cfg.idle;
-        greetVideo.src = cfg.greeting;
-        idleVideo.load();
-        greetVideo.load();
-        idleVideo.play().catch(() => {});
-      }
-
-      document.querySelectorAll(".outfit-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selectOutfit(btn.getAttribute("data-outfit"));
-        });
-      });
 
       function switchToIdle() {
         isGreeting = false;
