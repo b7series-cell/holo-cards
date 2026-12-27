@@ -206,6 +206,46 @@
       text-overflow: clip;
     }
 
+    /* Small circular fabric-pattern outfit swatches under John's name */
+    .outfit-swatches {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 7px;
+      flex-wrap: wrap;
+    }
+
+    .outfit-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      padding: 0;
+      overflow: hidden;
+      border: 2px solid var(--border-soft);
+      background-color: var(--surface-solid);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .outfit-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .outfit-btn:hover {
+      transform: scale(1.12);
+      border-color: var(--holo);
+    }
+
+    .outfit-btn[aria-pressed="true"] {
+      border-color: var(--holo);
+      box-shadow: 0 0 0 2px var(--surface-solid), 0 0 0 3.5px var(--holo);
+      transform: scale(1.1);
+    }
+
     /* Non-blocking notice (file:// fallback or AR HTTPS note) */
     .notice {
       display: none;
@@ -242,6 +282,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       transform-origin: center bottom;
       transition: transform 0.08s linear;
     }
@@ -277,7 +318,7 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 0 18px var(--holo-glow));
+      filter: none;
     }
 
     body.mode-natural:not(.ar-active) {
@@ -355,14 +396,16 @@
     }
 
     body.fallback-video .src-video.is-active {
-      position: relative;
-      width: 100%;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 200%;
       height: 100%;
-      object-fit: contain;
-      opacity: 0.92;
-      border-radius: 14px;
-      filter: saturate(0.2) contrast(1.18) brightness(1.06) drop-shadow(0 0 22px var(--holo-glow));
-      mix-blend-mode: screen;
+      max-width: none;
+      object-fit: cover;
+      object-position: left center;
+      opacity: 1;
+      filter: none;
     }
 
     body.fallback-video.mode-natural .src-video.is-active {
@@ -1271,7 +1314,7 @@
     }
   </style>
 </head>
-<body class="mode-natural">
+<body>
   <video id="arCamera" class="ar-camera" autoplay muted playsinline></video>
 
   <div class="card-shell">
@@ -1279,6 +1322,26 @@
       <div class="id-block">
         <h1 class="id-name" id="cardName">John Curri</h1>
         <p class="id-role" id="cardRole">Residential &amp; Commercial Real Estate · Space Coast</p>
+        <div class="outfit-swatches" id="outfitSwatches" role="group" aria-label="Choose John's outfit">
+          <button type="button" class="outfit-btn" data-outfit="suit" aria-pressed="true" aria-label="Charcoal Suit outfit" title="Charcoal Suit">
+            <img src="./outfits/swatch-suit.jpg" alt="">
+          </button>
+          <button type="button" class="outfit-btn" data-outfit="tweed-burgundy" aria-pressed="false" aria-label="Tweed and Burgundy outfit" title="Tweed &amp; Burgundy">
+            <img src="./outfits/swatch-tweed-burgundy.jpg" alt="">
+          </button>
+          <button type="button" class="outfit-btn" data-outfit="navy-paisley" aria-pressed="false" aria-label="Navy and Paisley outfit" title="Navy &amp; Paisley">
+            <img src="./outfits/swatch-navy-paisley.jpg" alt="">
+          </button>
+          <button type="button" class="outfit-btn" data-outfit="red-paisley" aria-pressed="false" aria-label="Red Paisley outfit" title="Red Paisley">
+            <img src="./outfits/swatch-red-paisley.jpg" alt="">
+          </button>
+          <button type="button" class="outfit-btn" data-outfit="lemon" aria-pressed="false" aria-label="Lemon Print outfit" title="Lemon Print">
+            <img src="./outfits/swatch-lemon.jpg" alt="">
+          </button>
+          <button type="button" class="outfit-btn" data-outfit="grey-tweed" aria-pressed="false" aria-label="Grey Tweed outfit" title="Grey Tweed">
+            <img src="./outfits/swatch-grey-tweed.jpg" alt="">
+          </button>
+        </div>
       </div>
       <a class="brand-link" href="https://www.curriproperties.com/" target="_blank" rel="noopener noreferrer" aria-label="Realty World Curri Properties website">
         <img class="brand-logo brand-logo-navy" src="./curri-logo-navy.png" alt="Realty World Curri Properties">
@@ -1334,8 +1397,8 @@
 
       <div class="holo-mover" id="holoMover">
         <canvas id="holoCanvas" class="holo-canvas" width="374" height="660"></canvas>
-        <video id="idleVideo" class="src-video is-active" src="./idle.mp4?v=3" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
-        <video id="greetVideo" class="src-video" src="./greeting.mp4?v=4" playsinline webkit-playsinline preload="auto"></video>
+        <video id="idleVideo" class="src-video is-active" src="./idle.mp4?v=5" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+        <video id="greetVideo" class="src-video" src="./greeting.mp4?v=5" playsinline webkit-playsinline preload="auto"></video>
       </div>
     </main>
 
@@ -1665,7 +1728,39 @@
         defaultHue: "#2EE6B0",
         /* Exact GPU Whisper timestamps from raw/john-greeting-v2.words.json: "tap save contact right down here" */
         saveContactCueStart: 7.55,
-        saveContactCueEnd: 9.45
+        saveContactCueEnd: 9.45,
+        outfits: {
+          "suit": {
+            label: "Charcoal Suit",
+            idle: "./idle.mp4?v=5",
+            greeting: "./greeting.mp4?v=5"
+          },
+          "tweed-burgundy": {
+            label: "Tweed & Burgundy",
+            idle: "./outfits/tweed-burgundy-idle.mp4?v=1",
+            greeting: "./outfits/tweed-burgundy-greeting.mp4?v=1"
+          },
+          "navy-paisley": {
+            label: "Navy & Paisley",
+            idle: "./outfits/navy-paisley-idle.mp4?v=1",
+            greeting: "./outfits/navy-paisley-greeting.mp4?v=1"
+          },
+          "red-paisley": {
+            label: "Red Paisley",
+            idle: "./outfits/red-paisley-idle.mp4?v=1",
+            greeting: "./outfits/red-paisley-greeting.mp4?v=1"
+          },
+          "lemon": {
+            label: "Lemon Print",
+            idle: "./outfits/lemon-idle.mp4?v=1",
+            greeting: "./outfits/lemon-greeting.mp4?v=1"
+          },
+          "grey-tweed": {
+            label: "Grey Tweed",
+            idle: "./outfits/grey-tweed-idle.mp4?v=1",
+            greeting: "./outfits/grey-tweed-greeting.mp4?v=1"
+          }
+        }
       };
 
       const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1701,7 +1796,6 @@
 
       function applyDisplayMode(mode, hex) {
         renderMode = mode === "natural" ? "natural" : "hologram";
-        document.body.classList.toggle("mode-natural", renderMode === "natural");
         const accentHex = renderMode === "natural" ? CARD_CONFIG.defaultHue : hex;
         holoHex = accentHex;
         holoRgb = hexToRgb(accentHex);
@@ -1726,6 +1820,30 @@
       const saveContactLabel = document.getElementById("saveContactLabel");
 
       let isGreeting = false;
+      let currentOutfit = "suit";
+
+      function selectOutfit(slug) {
+        const cfg = CARD_CONFIG.outfits[slug];
+        if (!cfg || slug === currentOutfit) return;
+        currentOutfit = slug;
+        document.querySelectorAll(".outfit-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-outfit") === slug ? "true" : "false");
+        });
+        if (isGreeting) {
+          switchToIdle();
+        }
+        idleVideo.src = cfg.idle;
+        greetVideo.src = cfg.greeting;
+        idleVideo.load();
+        greetVideo.load();
+        idleVideo.play().catch(() => {});
+      }
+
+      document.querySelectorAll(".outfit-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectOutfit(btn.getAttribute("data-outfit"));
+        });
+      });
 
       function switchToIdle() {
         isGreeting = false;
@@ -2078,16 +2196,12 @@
       natOffscreen.height = canvas.height;
       const natCtx = natOffscreen.getContext("2d", { willReadFrequently: true });
 
-      /* Pre-allocated matte buffers (zero per-frame GC churn) */
-      const totalNatPx = canvas.width * canvas.height;
-      const natBgCandidate = new Uint8Array(totalNatPx);
-      const natVisited = new Uint8Array(totalNatPx);
-      const natQueue = new Int32Array(totalNatPx);
-      const natAlpha = new Uint8Array(totalNatPx);
-      const natEroded = new Uint8Array(totalNatPx);
+      const alphaOffscreen = document.createElement("canvas");
+      alphaOffscreen.width = canvas.width * 2;
+      alphaOffscreen.height = canvas.height;
+      const alphaCtx = alphaOffscreen.getContext("2d", { willReadFrequently: true });
 
       const floorShadowColor = getComputedStyle(document.documentElement).getPropertyValue("--floor-shadow").trim();
-      const naturalFloorShadowColor = getComputedStyle(document.documentElement).getPropertyValue("--natural-floor-shadow").trim();
 
       const dust = Array.from({ length: 24 }, (_, i) => ({
         x: ((i * 53) % 100) / 100,
@@ -2097,18 +2211,18 @@
       }));
 
       let canvasTainted = false;
-      let bgRef = [232, 232, 232];
+      let bgRef = [7, 18, 15];
 
       function markFallback() {
         canvasTainted = true;
         document.body.classList.add("fallback-video");
-        showNotice("Opened directly from file:// — showing CSS preview. Run python -m http.server 8080 --directory dist (or deploy to GitHub Pages) for full dot-matrix shader, chroma keying & AR.");
+        showNotice("Opened directly from file:// — showing CSS preview. Run python -m http.server 8080 --directory dist (or deploy to GitHub Pages) for full alpha transparency & AR.");
       }
 
       function sampleFrame(videoEl) {
         if (!videoEl || videoEl.readyState < 2 || canvasTainted) return null;
         try {
-          offCtx.drawImage(videoEl, 0, 0, sampleW, sampleH);
+          offCtx.drawImage(videoEl, 0, 0, videoEl.videoWidth * 0.5 || sampleW, videoEl.videoHeight || sampleH, 0, 0, sampleW, sampleH);
           const img = offCtx.getImageData(0, 0, sampleW, sampleH).data;
           const idxR = (sampleW - 3) * 4;
           bgRef = [
@@ -2123,158 +2237,24 @@
         }
       }
 
-      function drawNaturalFrame(videoEl, w, h) {
+      function drawAlphaPackedFrame(videoEl, w, h) {
         if (!videoEl || videoEl.readyState < 2 || canvasTainted) return;
         try {
-          natCtx.drawImage(videoEl, 0, 0, w, h);
-          const frameData = natCtx.getImageData(0, 0, w, h);
-          const data = frameData.data;
-
-          // Sample top-left & top-right studio backdrop gray
-          const idxR = (w - 4) * 4;
-          const br = (data[12] + data[idxR]) * 0.5;
-          const bg = (data[13] + data[idxR + 1]) * 0.5;
-          const bb = (data[14] + data[idxR + 2]) * 0.5;
-          const floorY = h * 0.865;
-
-          // Pass 1: mark neutral studio-background candidate pixels
-          for (let y = 0; y < h; y++) {
-            const isFloorZone = y > floorY;
-            const row = y * w;
-            for (let x = 0; x < w; x++) {
-              const p = row + x;
-              const i = p * 4;
-              const pr = data[i];
-              const pg = data[i + 1];
-              const pb = data[i + 2];
-              const maxC = pr > pg ? (pr > pb ? pr : pb) : (pg > pb ? pg : pb);
-              const minC = pr < pg ? (pr < pb ? pr : pb) : (pg < pb ? pg : pb);
-              const sat = maxC - minC;
-              const lum = 0.299 * pr + 0.587 * pg + 0.114 * pb;
-              const dr = pr - br;
-              const dg = pg - bg;
-              const db = pb - bb;
-              const distSq = dr * dr + dg * dg + db * db;
-
-              const isBg = (sat < 26 && lum > 132 && distSq < 7225) || (isFloorZone && sat < 24 && lum > 115);
-              natBgCandidate[p] = isBg ? 1 : 0;
-              natAlpha[p] = 255;
-              natVisited[p] = 0;
-            }
+          alphaCtx.drawImage(videoEl, 0, 0, w * 2, h);
+          const left = alphaCtx.getImageData(0, 0, w, h);
+          const right = alphaCtx.getImageData(w, 0, w, h);
+          const lData = left.data;
+          const rData = right.data;
+          const len = lData.length;
+          for (let i = 0; i < len; i += 4) {
+            const a = rData[i];
+            lData[i + 3] = a <= 6 ? 0 : a;
           }
+          natCtx.putImageData(left, 0, 0);
 
-          // Pass 1b: 4-connected flood-fill strictly from outer edges (never punches holes in teeth/collar/buttons)
-          let qHead = 0;
-          let qTail = 0;
-          const pushSeed = (p) => {
-            if (natBgCandidate[p] && !natVisited[p]) {
-              natVisited[p] = 1;
-              natAlpha[p] = 0;
-              natQueue[qTail++] = p;
-            }
-          };
-          for (let x = 0; x < w; x++) {
-            pushSeed(x);
-            pushSeed((h - 1) * w + x);
-          }
-          for (let y = 1; y < h - 1; y++) {
-            pushSeed(y * w);
-            pushSeed(y * w + (w - 1));
-          }
-          while (qHead < qTail) {
-            const p = natQueue[qHead++];
-            const x = p % w;
-            const y = (p - x) / w;
-            if (x > 0) pushSeed(p - 1);
-            if (x + 1 < w) pushSeed(p + 1);
-            if (y > 0) pushSeed(p - w);
-            if (y + 1 < h) pushSeed(p + w);
-          }
-
-          // Also catch enclosed bright-neutral gaps between legs/shoes
-          const legGapTop = Math.floor(h * 0.62);
-          const legGapLeft = Math.floor(w * 0.34);
-          const legGapRight = Math.floor(w * 0.66);
-          for (let y = legGapTop; y < h; y++) {
-            const row = y * w;
-            for (let x = legGapLeft; x < legGapRight; x++) {
-              const p = row + x;
-              if (natBgCandidate[p] && natAlpha[p] !== 0) {
-                natAlpha[p] = 0;
-              }
-            }
-          }
-
-          // Pass 2: 1-pixel cardinal erosion to eliminate MP4 gray edge ringing around suit & hair
-          natEroded.set(natAlpha);
-          for (let y = 1; y < h - 1; y++) {
-            const row = y * w;
-            for (let x = 1; x < w - 1; x++) {
-              const p = row + x;
-              let m = natAlpha[p];
-              const up = natAlpha[p - w];
-              const dn = natAlpha[p + w];
-              const lf = natAlpha[p - 1];
-              const rt = natAlpha[p + 1];
-              if (up < m) m = up;
-              if (dn < m) m = dn;
-              if (lf < m) m = lf;
-              if (rt < m) m = rt;
-              natEroded[p] = m;
-            }
-          }
-
-          // Pass 3: subtle boundary anti-alias + studio-gray RGB decontamination (eliminates dark-room halo)
-          for (let y = 1; y < h - 1; y++) {
-            const row = y * w;
-            for (let x = 1; x < w - 1; x++) {
-              const p = row + x;
-              const i = p * 4;
-              const a = natEroded[p];
-              if (a === 0) {
-                data[i + 3] = 0;
-                continue;
-              }
-              const touchesBg =
-                natEroded[p - w] === 0 ||
-                natEroded[p + w] === 0 ||
-                natEroded[p - 1] === 0 ||
-                natEroded[p + 1] === 0;
-              if (touchesBg) {
-                const pr = data[i];
-                const pg = data[i + 1];
-                const pb = data[i + 2];
-                const maxC = pr > pg ? (pr > pb ? pr : pb) : (pg > pb ? pg : pb);
-                const minC = pr < pg ? (pr < pb ? pr : pb) : (pg < pb ? pg : pb);
-                const sat = maxC - minC;
-                const lum = 0.299 * pr + 0.587 * pg + 0.114 * pb;
-
-                // Soft anti-aliased edge transparency + un-premultiply studio gray spill
-                const edgeA = (sat < 26 && lum > 110) ? Math.max(0.2, Math.min(0.85, (148 - lum) / 48)) : 0.72;
-                const aSafe = Math.max(0.32, edgeA);
-                let cr = (pr - (1 - edgeA) * br) / aSafe;
-                let cg = (pg - (1 - edgeA) * bg) / aSafe;
-                let cb = (pb - (1 - edgeA) * bb) / aSafe;
-                if (sat < 24 && lum > 95) {
-                  cr *= 0.55;
-                  cg *= 0.55;
-                  cb *= 0.55;
-                }
-                data[i] = cr < 0 ? 0 : (cr > 255 ? 255 : cr);
-                data[i + 1] = cg < 0 ? 0 : (cg > 255 ? 255 : cg);
-                data[i + 2] = cb < 0 ? 0 : (cb > 255 ? 255 : cb);
-                data[i + 3] = Math.round(edgeA * 255);
-              } else {
-                data[i + 3] = 255;
-              }
-            }
-          }
-
-          natCtx.putImageData(frameData, 0, 0);
-
-          // Soft neutral contact shadow beneath shoes
+          // Soft grounded contact shadow beneath shoes
           ctx.save();
-          ctx.fillStyle = document.body.classList.contains("ar-active") ? floorShadowColor : naturalFloorShadowColor;
+          ctx.fillStyle = floorShadowColor;
           ctx.beginPath();
           ctx.ellipse(w * 0.5, h - 26, 78, 12, 0, 0, Math.PI * 2);
           ctx.fill();
@@ -2296,7 +2276,7 @@
           const activeVid = isGreeting ? greetVideo : idleVideo;
 
           if (renderMode === "natural") {
-            drawNaturalFrame(activeVid, w, h);
+            drawAlphaPackedFrame(activeVid, w, h);
           } else {
             const flicker = prefersReducedMotion
               ? 0.95
