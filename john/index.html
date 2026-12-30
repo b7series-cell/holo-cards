@@ -1338,7 +1338,7 @@
       <div class="holo-mover" id="holoMover">
         <canvas id="holoCanvas" class="holo-canvas" width="374" height="660"></canvas>
         <video id="idleVideo" class="src-video is-active" src="./outfits/navy-paisley-idle.mp4?v=1" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
-        <video id="greetVideo" class="src-video" src="./outfits/navy-paisley-greeting.mp4?v=1" playsinline webkit-playsinline preload="auto"></video>
+        <video id="greetVideo" class="src-video" src="./outfits/navy-paisley-greeting-myvoice.mp4?v=1" playsinline webkit-playsinline preload="auto"></video>
       </div>
     </main>
 
@@ -1666,9 +1666,9 @@
         cardUrl: "https://b7series-cell.github.io/holo-cards/john/",
         vcardFile: "./john-curri.vcf",
         defaultHue: "#2EE6B0",
-        /* Exact GPU Whisper timestamps from raw/john-greeting-v2.words.json: "tap save contact right down here" */
-        saveContactCueStart: 7.55,
-        saveContactCueEnd: 9.45
+        /* Exact GPU Whisper timestamps from raw/john-saved-full.words.json (My Voice): "tap save contact right down here" */
+        saveContactCueStart: 7.65,
+        saveContactCueEnd: 9.85
       };
 
       const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
