@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>John Curri — Local RTX 5080 vs Google Flow Comparison</title>
+  <style>
+    :root {
+      --bg-page: #050a09;
+      --bg-surface: #0c1714;
+      --bg-surface-elevated: #11211d;
+      --bg-stage-dark: #07120f;
+      --bg-stage-white: #ffffff;
+      --bg-check-a: #d9e0de;
+      --bg-check-b: #f3f6f5;
+      --border-subtle: rgba(167, 243, 208, 0.14);
+      --border-strong: rgba(52, 211, 153, 0.42);
+      --text-primary: #eef5f2;
+      --text-muted: #9eb3ab;
+      --text-on-light: #10201b;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --accent-local: #60a5fa;
+      --accent-local-soft: rgba(96, 165, 250, 0.14);
+      --cue-amber: #fbbf24;
+      --cue-amber-soft: rgba(251, 191, 36, 0.18);
+      --floor-shadow: rgba(0, 0, 0, 0.34);
+      --floor-shadow-light: rgba(15, 23, 42, 0.16);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: clip;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, var(--accent-soft), transparent 60%),
+        var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .title-block p {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bg-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+    }
+
+    .bg-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .bg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .bg-btn.is-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-elevated);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .back-link:hover {
+      border-color: var(--border-strong);
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .outfit-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-head span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .sync-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: var(--accent-soft);
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      color: var(--bg-page);
+    }
+
+    .audio-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-page);
+    }
+
+    .audio-opt {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .audio-opt.is-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .video-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .source-badge.is-local {
+      background: var(--accent-local-soft);
+      color: var(--accent-local);
+    }
+
+    .source-badge.is-flow {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .cue-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .cue-pill.is-cue {
+      background: var(--cue-amber-soft);
+      border-color: var(--cue-amber);
+      color: var(--cue-amber);
+    }
+
+    .stage-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 374 / 660;
+      max-height: 520px;
+      margin: 0 auto;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-stage-dark);
+      transition: background-color 0.2s ease;
+    }
+
+    body[data-stage-bg="white"] .stage-box {
+      background: var(--bg-stage-white);
+    }
+
+    body[data-stage-bg="checker"] .stage-box {
+      background-image:
+        linear-gradient(45deg, var(--bg-check-a) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--bg-check-a) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--bg-check-a) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--bg-check-a) 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+      background-color: var(--bg-check-b);
+    }
+
+    .holo-canvas {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      display: block;
+    }
+
+    .src-video {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .mode-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      pointer-events: none;
+    }
+
+    .card-progress {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      position: relative;
+      flex: 1;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-elevated);
+      overflow: hidden;
+    }
+
+    .cue-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: var(--cue-amber-soft);
+      border-left: 1px solid var(--cue-amber);
+      border-right: 1px solid var(--cue-amber);
+    }
+
+    .progress-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: var(--radius-pill);
+      transition: width 0.08s linear;
+    }
+
+    .timecode {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      min-width: 82px;
+      text-align: right;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spec-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .progress-fill,
+      .btn,
+      .bg-btn,
+      .audio-opt,
+      .cue-pill,
+      .stage-box {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body data-stage-bg="dark">
+  <div class="page-shell">
+    <header class="top-bar">
+      <div class="title-block">
+        <h1>John Curri — Local RTX 5080 vs Google Flow</h1>
+        <p>Side-by-side preview using the exact same RVM ResNet50 zero-halo alpha renderer as the live card.</p>
+      </div>
+      <div class="toolbar-right">
+        <div class="bg-switcher" role="group" aria-label="Stage backdrop">
+          <button type="button" class="bg-btn is-active" data-bg="dark">Dark #07120F</button>
+          <button type="button" class="bg-btn" data-bg="white">White</button>
+          <button type="button" class="bg-btn" data-bg="checker">Checker</button>
+        </div>
+        <a class="back-link" href="./index.html">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="m12 19-7-7 7-7"></path>
+          </svg>
+          Live Card
+        </a>
+      </div>
+    </header>
+
+    <!-- SECTION 1: NAVY & PAISLEY -->
+    <section class="outfit-section" aria-labelledby="navyHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="navyHeading">1. Navy &amp; Paisley Blazer</h2>
+          <span>Left: current live card (RTX 5080 + My Voice) · Right: Google Flow Omni 1.2 Flash</span>
+        </div>
+        <div class="sync-controls">
+          <div class="audio-toggle" role="group" aria-label="Sync audio source for Navy & Paisley">
+            <button type="button" class="audio-opt" data-sync-audio="navy" data-side="local">Audio: Local</button>
+            <button type="button" class="audio-opt is-active" data-sync-audio="navy" data-side="flow">Audio: Flow</button>
+          </div>
+          <button type="button" class="btn btn-primary" data-sync-play="navy">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+            Sync Play Both
+          </button>
+          <button type="button" class="btn" data-sync-reset="navy">Reset to Idle</button>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <article class="video-card" id="card-navy-local">
+          <div class="card-head">
+            <span class="source-badge is-local">Existing Local (RTX 5080)</span>
+            <span class="cue-pill" id="cue-navy-local">Cue 7.60–10.00s</span>
+          </div>
+          <div class="stage-box">
+            <span class="mode-pill" id="mode-navy-local">IDLE</span>
+            <canvas class="holo-canvas" id="canvas-navy-local" width="374" height="660"></canvas>
+            <video class="src-video" id="idle-navy-local" src="./outfits/navy-paisley-idle.mp4?v=1" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+            <video class="src-video" id="greet-navy-local" src="./outfits/navy-paisley-greeting-myvoice.mp4?v=2" playsinline webkit-playsinline preload="auto"></video>
+          </div>
+          <div class="card-progress">
+            <div class="progress-track">
+              <div class="cue-zone" style="left:62.8%;width:19.8%"></div>
+              <div class="progress-fill" id="prog-navy-local"></div>
+            </div>
+            <span class="timecode" id="time-navy-local">0.0 / 12.1s</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary" data-play="navy-local">Play Greeting (Sound)</button>
+            <button type="button" class="btn" data-idle="navy-local">Idle Loop</button>
+          </div>
+          <div class="spec-chips">
+            <span class="chip">Greet: 12.10s · 1.84 MB · 30fps</span>
+            <span class="chip">Idle: 5.06s · 0.63 MB · 16fps</span>
+            <span class="chip">Voice: My Voice (-27.7 dB)</span>
+          </div>
+        </article>
+
+        <article class="video-card" id="card-navy-flow">
+          <div class="card-head">
+            <span class="source-badge is-flow">New Google Flow (Omni 1.2)</span>
+            <span class="cue-pill" id="cue-navy-flow">Cue 5.32–6.96s</span>
+          </div>
+          <div class="stage-box">
+            <span class="mode-pill" id="mode-navy-flow">IDLE</span>
+            <canvas class="holo-canvas" id="canvas-navy-flow" width="374" height="660"></canvas>
+            <video class="src-video" id="idle-navy-flow" src="./outfits/navy-paisley-flow-idle.mp4?v=1" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+            <video class="src-video" id="greet-navy-flow" src="./outfits/navy-paisley-flow-greeting.mp4?v=1" playsinline webkit-playsinline preload="auto"></video>
+          </div>
+          <div class="card-progress">
+            <div class="progress-track">
+              <div class="cue-zone" style="left:66.5%;width:20.5%"></div>
+              <div class="progress-fill" id="prog-navy-flow"></div>
+            </div>
+            <span class="timecode" id="time-navy-flow">0.0 / 8.0s</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary" data-play="navy-flow">Play Greeting (Sound)</button>
+            <button type="button" class="btn" data-idle="navy-flow">Idle Loop</button>
+          </div>
+          <div class="spec-chips">
+            <span class="chip">Greet: 8.00s · 1.71 MB · 24fps</span>
+            <span class="chip">Idle: 8.00s · 1.30 MB · 24fps</span>
+            <span class="chip">Voice: Omni 1.2 (-22.8 dB)</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DISCO SUIT -->
+    <section class="outfit-section" aria-labelledby="discoHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="discoHeading">2. Holographic Silver Disco Suit</h2>
+          <span>Left: earlier local Disco Suit (older face) · Right: Google Flow Omni 1.2 (fixed face)</span>
+        </div>
+        <div class="sync-controls">
+          <div class="audio-toggle" role="group" aria-label="Sync audio source for Disco Suit">
+            <button type="button" class="audio-opt" data-sync-audio="disco" data-side="local">Audio: Local</button>
+            <button type="button" class="audio-opt is-active" data-sync-audio="disco" data-side="flow">Audio: Flow</button>
+          </div>
+          <button type="button" class="btn btn-primary" data-sync-play="disco">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+            Sync Play Both
+          </button>
+          <button type="button" class="btn" data-sync-reset="disco">Reset to Idle</button>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <article class="video-card" id="card-disco-local">
+          <div class="card-head">
+            <span class="source-badge is-local">Existing Local (RTX 5080)</span>
+            <span class="cue-pill" id="cue-disco-local">Cue 7.60–10.00s</span>
+          </div>
+          <div class="stage-box">
+            <span class="mode-pill" id="mode-disco-local">IDLE</span>
+            <canvas class="holo-canvas" id="canvas-disco-local" width="374" height="660"></canvas>
+            <video class="src-video" id="idle-disco-local" src="./outfits/disco-suit-idle.mp4?v=1" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+            <video class="src-video" id="greet-disco-local" src="./outfits/disco-suit-greeting-myvoice.mp4?v=1" playsinline webkit-playsinline preload="auto"></video>
+          </div>
+          <div class="card-progress">
+            <div class="progress-track">
+              <div class="cue-zone" style="left:62.8%;width:19.8%"></div>
+              <div class="progress-fill" id="prog-disco-local"></div>
+            </div>
+            <span class="timecode" id="time-disco-local">0.0 / 12.1s</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary" data-play="disco-local">Play Greeting (Sound)</button>
+            <button type="button" class="btn" data-idle="disco-local">Idle Loop</button>
+          </div>
+          <div class="spec-chips">
+            <span class="chip">Greet: 12.10s · 5.80 MB · 30fps</span>
+            <span class="chip">Idle: 5.06s · 2.33 MB · 16fps</span>
+            <span class="chip">Voice: My Voice (-27.7 dB)</span>
+          </div>
+        </article>
+
+        <article class="video-card" id="card-disco-flow">
+          <div class="card-head">
+            <span class="source-badge is-flow">New Google Flow (Omni 1.2)</span>
+            <span class="cue-pill" id="cue-disco-flow">Cue 5.34–6.94s</span>
+          </div>
+          <div class="stage-box">
+            <span class="mode-pill" id="mode-disco-flow">IDLE</span>
+            <canvas class="holo-canvas" id="canvas-disco-flow" width="374" height="660"></canvas>
+            <video class="src-video" id="idle-disco-flow" src="./outfits/disco-suit-flow-idle.mp4?v=1" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+            <video class="src-video" id="greet-disco-flow" src="./outfits/disco-suit-flow-greeting.mp4?v=1" playsinline webkit-playsinline preload="auto"></video>
+          </div>
+          <div class="card-progress">
+            <div class="progress-track">
+              <div class="cue-zone" style="left:66.75%;width:20.0%"></div>
+              <div class="progress-fill" id="prog-disco-flow"></div>
+            </div>
+            <span class="timecode" id="time-disco-flow">0.0 / 8.0s</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary" data-play="disco-flow">Play Greeting (Sound)</button>
+            <button type="button" class="btn" data-idle="disco-flow">Idle Loop</button>
+          </div>
+          <div class="spec-chips">
+            <span class="chip">Greet: 8.00s · 3.31 MB · 24fps</span>
+            <span class="chip">Idle: 8.00s · 2.94 MB · 24fps</span>
+            <span class="chip">Voice: Omni 1.2 (-22.8 dB)</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const rootStyles = getComputedStyle(document.documentElement);
+      const shadowDark = rootStyles.getPropertyValue("--floor-shadow").trim();
+      const shadowLight = rootStyles.getPropertyValue("--floor-shadow-light").trim();
+
+      const PLAYERS = [
+        { id: "navy-local", group: "navy", side: "local", cueStart: 7.60, cueEnd: 10.00, estDur: 12.10 },
+        { id: "navy-flow", group: "navy", side: "flow", cueStart: 5.32, cueEnd: 6.96, estDur: 8.00 },
+        { id: "disco-local", group: "disco", side: "local", cueStart: 7.60, cueEnd: 10.00, estDur: 12.10 },
+        { id: "disco-flow", group: "disco", side: "flow", cueStart: 5.34, cueEnd: 6.94, estDur: 8.00 }
+      ];
+
+      const syncAudioPref = { navy: "flow", disco: "flow" };
+
+      const alphaOffscreen = document.createElement("canvas");
+      alphaOffscreen.width = 374 * 2;
+      alphaOffscreen.height = 660;
+      const alphaCtx = alphaOffscreen.getContext("2d", { willReadFrequently: true });
+
+      const natOffscreen = document.createElement("canvas");
+      natOffscreen.width = 374;
+      natOffscreen.height = 660;
+      const natCtx = natOffscreen.getContext("2d", { willReadFrequently: true });
+
+      const state = {};
+
+      for (const cfg of PLAYERS) {
+        const canvas = document.getElementById("canvas-" + cfg.id);
+        const ctx = canvas.getContext("2d");
+        const idleVideo = document.getElementById("idle-" + cfg.id);
+        const greetVideo = document.getElementById("greet-" + cfg.id);
+        const modePill = document.getElementById("mode-" + cfg.id);
+        const cuePill = document.getElementById("cue-" + cfg.id);
+        const progFill = document.getElementById("prog-" + cfg.id);
+        const timeEl = document.getElementById("time-" + cfg.id);
+
+        const p = { cfg, canvas, ctx, idleVideo, greetVideo, modePill, cuePill, progFill, timeEl, isGreeting: false };
+        state[cfg.id] = p;
+
+        idleVideo.play().catch(() => {});
+
+        greetVideo.addEventListener("ended", () => switchToIdle(cfg.id));
+        greetVideo.addEventListener("timeupdate", () => {
+          if (!p.isGreeting) return;
+          const dur = greetVideo.duration || cfg.estDur;
+          const cur = greetVideo.currentTime || 0;
+          const pct = Math.max(0, Math.min(100, (cur / dur) * 100));
+          progFill.style.width = pct.toFixed(2) + "%";
+          timeEl.textContent = cur.toFixed(1) + " / " + dur.toFixed(1) + "s";
+          const inCue = cur >= cfg.cueStart && cur <= cfg.cueEnd;
+          cuePill.classList.toggle("is-cue", inCue);
+        });
+      }
+
+      function switchToIdle(id) {
+        const p = state[id];
+        if (!p) return;
+        p.isGreeting = false;
+        p.greetVideo.pause();
+        p.greetVideo.currentTime = 0;
+        p.modePill.textContent = "IDLE";
+        p.cuePill.classList.remove("is-cue");
+        p.progFill.style.width = "0%";
+        const dur = p.greetVideo.duration || p.cfg.estDur;
+        p.timeEl.textContent = "0.0 / " + dur.toFixed(1) + "s";
+        p.idleVideo.play().catch(() => {});
+      }
+
+      function playGreeting(id, muted, exclusive = false) {
+        if (exclusive) {
+          for (const key of Object.keys(state)) {
+            if (key !== id) switchToIdle(key);
+          }
+        }
+        const p = state[id];
+        if (!p) return;
+        p.isGreeting = true;
+        p.idleVideo.pause();
+        p.greetVideo.currentTime = 0;
+        p.greetVideo.muted = !!muted;
+        p.modePill.textContent = muted ? "GREETING (MUTED)" : "GREETING (AUDIO)";
+        p.greetVideo.play().catch(() => {});
+      }
+
+      document.querySelectorAll("[data-play]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-play");
+          playGreeting(id, false, true);
+        });
+      });
+
+      document.querySelectorAll("[data-idle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchToIdle(btn.getAttribute("data-idle"));
+        });
+      });
+
+      document.querySelectorAll("[data-sync-audio]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const group = btn.getAttribute("data-sync-audio");
+          const side = btn.getAttribute("data-side");
+          syncAudioPref[group] = side;
+          document.querySelectorAll('[data-sync-audio="' + group + '"]').forEach((b) => {
+            b.classList.toggle("is-active", b === btn);
+          });
+          // If both in this group are currently playing greetings, swap audio live
+          const localP = state[group + "-local"];
+          const flowP = state[group + "-flow"];
+          if (localP.isGreeting || flowP.isGreeting) {
+            localP.greetVideo.muted = side !== "local";
+            flowP.greetVideo.muted = side !== "flow";
+            if (localP.isGreeting) localP.modePill.textContent = localP.greetVideo.muted ? "GREETING (MUTED)" : "GREETING (AUDIO)";
+            if (flowP.isGreeting) flowP.modePill.textContent = flowP.greetVideo.muted ? "GREETING (MUTED)" : "GREETING (AUDIO)";
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-sync-play]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const group = btn.getAttribute("data-sync-play");
+          const otherGroup = group === "navy" ? "disco" : "navy";
+          switchToIdle(otherGroup + "-local");
+          switchToIdle(otherGroup + "-flow");
+          const audioSide = syncAudioPref[group];
+          playGreeting(group + "-local", audioSide !== "local", false);
+          playGreeting(group + "-flow", audioSide !== "flow", false);
+        });
+      });
+
+      document.querySelectorAll("[data-sync-reset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const group = btn.getAttribute("data-sync-reset");
+          switchToIdle(group + "-local");
+          switchToIdle(group + "-flow");
+        });
+      });
+
+      document.querySelectorAll("[data-bg]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const bg = btn.getAttribute("data-bg");
+          document.body.setAttribute("data-stage-bg", bg);
+          document.querySelectorAll("[data-bg]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        });
+      });
+
+      function renderAll() {
+        const isDark = document.body.getAttribute("data-stage-bg") === "dark";
+        const floorShadow = isDark ? shadowDark : shadowLight;
+
+        for (const cfg of PLAYERS) {
+          const p = state[cfg.id];
+          const vid = p.isGreeting ? p.greetVideo : p.idleVideo;
+          if (!vid || vid.readyState < 2) continue;
+
+          const w = p.canvas.width;
+          const h = p.canvas.height;
+          try {
+            alphaCtx.drawImage(vid, 0, 0, w * 2, h);
+            const left = alphaCtx.getImageData(0, 0, w, h);
+            const right = alphaCtx.getImageData(w, 0, w, h);
+            const lData = left.data;
+            const rData = right.data;
+            for (let i = 0; i < lData.length; i += 4) {
+              const a = rData[i];
+              lData[i + 3] = a <= 6 ? 0 : a;
+            }
+            natCtx.putImageData(left, 0, 0);
+
+            p.ctx.clearRect(0, 0, w, h);
+            p.ctx.save();
+            p.ctx.fillStyle = floorShadow;
+            p.ctx.beginPath();
+            p.ctx.ellipse(w * 0.5, h - 26, 78, 12, 0, 0, Math.PI * 2);
+            p.ctx.fill();
+            p.ctx.restore();
+            p.ctx.drawImage(natOffscreen, 0, 0, w, h);
+          } catch (err) {
+            // Ignore transient decode frame errors
+          }
+        }
+        requestAnimationFrame(renderAll);
+      }
+
+      requestAnimationFrame(renderAll);
+    })();
+  </script>
+</body>
+</html>

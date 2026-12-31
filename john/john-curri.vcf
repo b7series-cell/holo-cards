@@ -2,13 +2,13 @@ BEGIN:VCARD
 VERSION:3.0
 N:Curri;John;;;
 FN:John Curri
-ORG:Curri Real Estate · Florida's Space Coast
+ORG:Realty World | Curri Properties
 TITLE:Residential & Commercial Real Estate Specialist
 TEL;TYPE=CELL,VOICE:+1-321-555-0192
 EMAIL;TYPE=INTERNET,WORK:john@example.com
-URL;TYPE=WORK:https://example.com
-URL;TYPE=HOLOGRAM:https://b7series-cell.github.io/holo-cards/john/
-NOTE:Hologram Card: https://b7series-cell.github.io/holo-cards/john/
+URL;TYPE=WORK:https://www.curriproperties.com/
+URL;TYPE=HOLOGRAM:https://scan.cardtiva.com/curriproperties/johncurri
+NOTE:Hologram Card: https://scan.cardtiva.com/curriproperties/johncurri
 PHOTO;ENCODING=b;TYPE=JPEG:/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQG
  BQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2w
  BDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
