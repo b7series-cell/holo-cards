@@ -1192,13 +1192,13 @@
             </div>
 
             <button type="submit" class="btn btn-primary-holo" id="exchangeSubmitBtn">Send my contact to John</button>
-            <p class="disclaimer">Preview mode: stored locally in this browser and ready to export as vCard or CSV. Connect a Cloudflare Worker or webhook URL in LEAD_CAPTURE_CONFIG.endpoint for live delivery.</p>
+            <p class="disclaimer">Your contact info is delivered directly to John Curri's Cardtiva lead log.</p>
           </div>
         </form>
 
         <div class="confirm-box" id="exchangeConfirmation" role="status" aria-live="polite">
-          <h3 id="exchangeConfirmTitle">Contact exchanged (preview)</h3>
-          <p id="exchangeConfirmNote">Saved locally in this browser preview. Connect a Cloudflare Worker or webhook URL in LEAD_CAPTURE_CONFIG.endpoint for live delivery.</p>
+          <h3 id="exchangeConfirmTitle">Contact sent to John</h3>
+          <p id="exchangeConfirmNote">Delivered directly to John Curri's Cardtiva lead log and saved in this browser for quick vCard download.</p>
           <div class="confirm-summary" id="exchangeConfirmSummary"></div>
           <div class="btn-row">
             <button type="button" class="btn btn-primary-holo btn-sm" id="exDownloadVcfBtn">Download visitor .vcf</button>
@@ -1248,7 +1248,7 @@
       };
 
       const LEAD_CAPTURE_CONFIG = {
-        endpoint: "",
+        endpoint: "https://api.cardtiva.com/leads",
         cardSlug: "john-curri",
         ownerName: CARD_CONFIG.fullName,
         storageKey: "cardtiva_exchanged_leads_v1"
