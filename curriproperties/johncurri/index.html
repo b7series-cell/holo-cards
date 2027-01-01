@@ -113,6 +113,13 @@
       --icon-shadow: 0 6px 16px rgba(17, 24, 21, 0.2);
       --cue-red: #DC2626;
       --cue-red-glow: drop-shadow(0 8px 18px rgba(220, 38, 38, 0.45));
+      --surface-elevated: #13211D;
+      --success-bg: rgba(52, 211, 153, 0.12);
+      --success-border: rgba(52, 211, 153, 0.38);
+      --danger: #FCA5A5;
+      --danger-border: rgba(248, 113, 113, 0.6);
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.56);
     }
 
     *, *::before, *::after {
@@ -134,6 +141,8 @@
       outline: 2px solid var(--focus-ring);
       outline-offset: 2px;
     }
+
+    [hidden] { display: none !important; }
 
     /* Full-bleed background AR camera feed */
     .ar-camera {
@@ -263,7 +272,7 @@
 
     .holo-mover {
       position: relative;
-      width: min(100%, calc(56svh * 544 / 960), 340px);
+      width: min(100%, calc(51svh * 544 / 960), 320px);
       aspect-ratio: 544 / 960;
       display: flex;
       align-items: center;
@@ -539,6 +548,13 @@
       gap: 8px;
     }
 
+    .dock-row .btn {
+      font-size: 0.84rem;
+      padding: 0 10px;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
     .btn {
       min-height: 44px;
       border-radius: var(--radius-pill);
@@ -611,6 +627,364 @@
       background-color: var(--success);
       border-color: var(--success);
       color: var(--bg-bottom);
+    }
+
+    .btn-exchange {
+      min-height: 44px;
+      font-size: 0.92rem;
+      background-color: var(--holo-soft);
+      border-color: var(--border);
+      color: var(--holo);
+    }
+
+    .btn-exchange:hover {
+      border-color: var(--holo);
+      background-color: var(--surface-elevated);
+      color: var(--holo);
+    }
+
+    .btn-exchange.is-nudge {
+      border-color: var(--holo);
+      box-shadow: 0 0 0 4px var(--holo-glow);
+    }
+
+    .btn-primary-holo {
+      background-color: var(--holo);
+      border-color: var(--holo);
+      color: var(--bg-bottom);
+    }
+
+    .btn-primary-holo:hover {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: var(--bg-bottom);
+    }
+
+    body.mode-natural:not(.ar-active) .btn-exchange {
+      background-color: var(--natural-surface);
+      border-color: var(--natural-accent);
+      color: var(--natural-accent);
+    }
+
+    body.mode-natural:not(.ar-active) .btn-exchange:hover {
+      background-color: var(--natural-btn-hover);
+      border-color: var(--natural-accent);
+      color: var(--natural-accent);
+    }
+
+    body.mode-natural:not(.ar-active) .btn-exchange.is-nudge {
+      border-color: var(--natural-accent);
+      box-shadow: 0 0 0 4px var(--holo-glow);
+    }
+
+    /* Exchange Contact Modal (Native Dark Emerald Theme) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: var(--backdrop-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 480px;
+      max-height: calc(100svh - 32px);
+      overflow-y: auto;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-solid);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-modal);
+      padding: 18px;
+      color: var(--ink);
+      transform: translateY(10px) scale(0.985);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-backdrop.is-open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .modal-sub {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 8px;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background-color: var(--holo-soft);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--holo);
+    }
+
+    .modal-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background-color: var(--surface-elevated);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover { border-color: var(--holo); }
+
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-bottom);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 16px;
+    }
+
+    .modal-tab {
+      min-height: 36px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background-color: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .modal-tab[aria-selected="true"] {
+      background-color: var(--holo);
+      color: var(--bg-bottom);
+    }
+
+    .modal-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-bottom);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--holo);
+      background-color: var(--surface-elevated);
+    }
+
+    .field input[aria-invalid="true"] {
+      border-color: var(--danger-border);
+      background-color: var(--danger-bg);
+    }
+
+    .field-error {
+      font-size: 0.76rem;
+      color: var(--danger);
+      min-height: 0;
+    }
+
+    .field-error:empty { display: none; }
+
+    .disclaimer {
+      margin: 0;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .confirm-box {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+    }
+
+    .confirm-box.is-visible { display: flex; }
+
+    .confirm-box h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--success);
+    }
+
+    .confirm-box p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .confirm-summary {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-bottom);
+      border: 1px solid var(--border-soft);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lead-status {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--success);
+      min-height: 1.1em;
+    }
+
+    .lead-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lead-empty {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-soft);
+      background-color: var(--bg-bottom);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .lead-item {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-bottom);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .lead-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lead-item-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .lead-item-source {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--holo-soft);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--holo);
+    }
+
+    .lead-item-meta {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .lead-item-note {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .lead-item-foot {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-soft);
     }
 
     @keyframes saveCuePulse {
@@ -750,8 +1124,101 @@
         <span id="saveContactLabel">Save Contact</span>
       </button>
 
+      <button type="button" class="btn btn-exchange" id="exchangeContactBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="17 1 21 5 17 9"></polyline>
+          <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+          <polyline points="7 23 3 19 7 15"></polyline>
+          <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+        </svg>
+        <span>Exchange Contact</span>
+      </button>
+
       <p class="footer-note">No app or login required · Tap Save Contact to keep this card</p>
     </footer>
+  </div>
+
+  <!-- Exchange Contact & Owner Lead Log Modal -->
+  <div class="modal-backdrop" id="exchangeModal" hidden role="dialog" aria-modal="true" aria-labelledby="exchangeModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="exchangeModalTitle">Exchange Contact</h2>
+          <p class="modal-sub">Share your details with John Curri</p>
+          <span class="source-pill" id="exchangeSourceBadge">Source: direct</span>
+        </div>
+        <button type="button" class="modal-close" id="exchangeCloseBtn" aria-label="Close Exchange Contact dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Exchange Contact views">
+        <button type="button" class="modal-tab" id="tabExchangeForm" role="tab" aria-selected="true" aria-controls="panelExchangeForm">Share your info</button>
+        <button type="button" class="modal-tab" id="tabExchangeLog" role="tab" aria-selected="false" aria-controls="panelExchangeLog">Owner lead log (<span id="exchangeLeadCount">0</span>)</button>
+      </div>
+
+      <div class="modal-panel" id="panelExchangeForm" role="tabpanel" aria-labelledby="tabExchangeForm">
+        <form id="exchangeForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="exName">Your name</label>
+              <input id="exName" name="name" type="text" autocomplete="name" required aria-describedby="errExName">
+              <span class="field-error" id="errExName" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="exCompany">Company or brokerage (optional)</label>
+              <input id="exCompany" name="company" type="text" autocomplete="organization">
+            </div>
+
+            <div class="field">
+              <label for="exPhone">Phone number</label>
+              <input id="exPhone" name="phone" type="tel" autocomplete="tel" aria-describedby="errExContact">
+              <span class="field-error" id="errExContact" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="exEmail">Email address</label>
+              <input id="exEmail" name="email" type="email" autocomplete="email" aria-describedby="errExEmail">
+              <span class="field-error" id="errExEmail" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="exNote">Quick note (optional)</label>
+              <textarea id="exNote" name="note" placeholder="Example: Met at open house, interested in waterfront homes"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary-holo" id="exchangeSubmitBtn">Send my contact to John</button>
+            <p class="disclaimer">Preview mode: stored locally in this browser and ready to export as vCard or CSV. Connect a Cloudflare Worker or webhook URL in LEAD_CAPTURE_CONFIG.endpoint for live delivery.</p>
+          </div>
+        </form>
+
+        <div class="confirm-box" id="exchangeConfirmation" role="status" aria-live="polite">
+          <h3 id="exchangeConfirmTitle">Contact exchanged (preview)</h3>
+          <p id="exchangeConfirmNote">Saved locally in this browser preview. Connect a Cloudflare Worker or webhook URL in LEAD_CAPTURE_CONFIG.endpoint for live delivery.</p>
+          <div class="confirm-summary" id="exchangeConfirmSummary"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary-holo btn-sm" id="exDownloadVcfBtn">Download visitor .vcf</button>
+            <button type="button" class="btn btn-sm" id="exCopySummaryBtn">Copy details</button>
+            <button type="button" class="btn btn-sm" id="exViewLogBtn">View owner lead log</button>
+            <button type="button" class="btn btn-sm" id="exAnotherBtn">Send another</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-panel" id="panelExchangeLog" role="tabpanel" aria-labelledby="tabExchangeLog" hidden>
+        <p class="disclaimer">Review contacts exchanged from John's card, export everyone to CSV for your CRM, or download individual .vcf files directly into your phone.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary-holo btn-sm" id="exportLeadsCsvBtn">Export CSV</button>
+          <button type="button" class="btn btn-sm" id="clearLeadsBtn">Clear demo leads</button>
+        </div>
+        <p class="lead-status" id="leadLogStatus" role="status" aria-live="polite"></p>
+        <div class="lead-list" id="exchangeLeadList"></div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -778,6 +1245,13 @@
         /* Exact GPU Whisper timestamps from raw/john-saved-full-curry.words.json (My Voice, "Curry" phonetic TTS): "tap save contact right down here" */
         saveContactCueStart: 5.32,
         saveContactCueEnd: 6.96
+      };
+
+      const LEAD_CAPTURE_CONFIG = {
+        endpoint: "",
+        cardSlug: "john-curri",
+        ownerName: CARD_CONFIG.fullName,
+        storageKey: "cardtiva_exchanged_leads_v1"
       };
 
       const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -904,6 +1378,7 @@
         ].join("\r\n");
       }
 
+      let exchangeNudgeTimer = null;
       saveContactBtn.addEventListener("click", () => {
         const a = document.createElement("a");
         if (window.location.protocol === "file:") {
@@ -925,6 +1400,15 @@
         saveContactBtn.classList.remove("is-cue");
         saveContactBtn.classList.add("is-saved");
         saveContactLabel.textContent = "Contact Saved!";
+        const exBtn = document.getElementById("exchangeContactBtn");
+        if (exBtn) {
+          exBtn.classList.add("is-nudge");
+          if (exchangeNudgeTimer) window.clearTimeout(exchangeNudgeTimer);
+          exchangeNudgeTimer = window.setTimeout(() => {
+            exBtn.classList.remove("is-nudge");
+          }, 4500);
+        }
+        showNotice("John's contact was downloaded. Tap Exchange Contact below to share your details back.");
         window.setTimeout(() => {
           saveContactBtn.classList.remove("is-saved");
           saveContactLabel.textContent = "Save Contact";
@@ -1398,6 +1882,392 @@
 
       idleVideo.play().catch(() => {});
       window.requestAnimationFrame(renderLoop);
+
+      /* Exchange Contact Modal & Owner Lead Log */
+      const exchangeContactBtn = document.getElementById("exchangeContactBtn");
+      const exchangeModal = document.getElementById("exchangeModal");
+      const exchangeCloseBtn = document.getElementById("exchangeCloseBtn");
+      const exchangeSourceBadge = document.getElementById("exchangeSourceBadge");
+      const tabExchangeForm = document.getElementById("tabExchangeForm");
+      const tabExchangeLog = document.getElementById("tabExchangeLog");
+      const panelExchangeForm = document.getElementById("panelExchangeForm");
+      const panelExchangeLog = document.getElementById("panelExchangeLog");
+      const exchangeLeadCount = document.getElementById("exchangeLeadCount");
+      const exchangeForm = document.getElementById("exchangeForm");
+      const exchangeSubmitBtn = document.getElementById("exchangeSubmitBtn");
+      const exName = document.getElementById("exName");
+      const exCompany = document.getElementById("exCompany");
+      const exPhone = document.getElementById("exPhone");
+      const exEmail = document.getElementById("exEmail");
+      const exNote = document.getElementById("exNote");
+      const errExName = document.getElementById("errExName");
+      const errExContact = document.getElementById("errExContact");
+      const errExEmail = document.getElementById("errExEmail");
+      const exchangeConfirmation = document.getElementById("exchangeConfirmation");
+      const exchangeConfirmTitle = document.getElementById("exchangeConfirmTitle");
+      const exchangeConfirmNote = document.getElementById("exchangeConfirmNote");
+      const exchangeConfirmSummary = document.getElementById("exchangeConfirmSummary");
+      const exDownloadVcfBtn = document.getElementById("exDownloadVcfBtn");
+      const exCopySummaryBtn = document.getElementById("exCopySummaryBtn");
+      const exViewLogBtn = document.getElementById("exViewLogBtn");
+      const exAnotherBtn = document.getElementById("exAnotherBtn");
+      const exportLeadsCsvBtn = document.getElementById("exportLeadsCsvBtn");
+      const clearLeadsBtn = document.getElementById("clearLeadsBtn");
+      const leadLogStatus = document.getElementById("leadLogStatus");
+      const exchangeLeadList = document.getElementById("exchangeLeadList");
+
+      let exchangeLastTrigger = null;
+      let lastExchangedLead = null;
+
+      function detectLeadSource() {
+        try {
+          const norm = (new URLSearchParams(window.location.search).get("src") || "").trim().toLowerCase();
+          if (norm === "nfc") return "nfc";
+          if (norm === "qr") return "qr";
+          return "direct";
+        } catch (err) {
+          return "direct";
+        }
+      }
+
+      const currentLeadSource = detectLeadSource();
+      exchangeSourceBadge.textContent = `Source: ${currentLeadSource}`;
+
+      function sanitizeVcfValue(val) {
+        return String(val || "").replace(/[\r\n]+/g, " ").replace(/([,;\\])/g, "\\$1").trim();
+      }
+
+      function buildVisitorVcard(lead) {
+        const lines = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          `FN:${sanitizeVcfValue(lead.name)}`
+        ];
+        if (lead.company) lines.push(`ORG:${sanitizeVcfValue(lead.company)}`);
+        if (lead.phone) lines.push(`TEL;TYPE=CELL:${String(lead.phone).replace(/[\r\n]+/g, " ").trim()}`);
+        if (lead.email) lines.push(`EMAIL:${String(lead.email).replace(/[\r\n]+/g, " ").trim()}`);
+        const noteParts = [`Captured via Cardtiva (${lead.source || "direct"})`];
+        if (lead.note) noteParts.push(lead.note);
+        lines.push(`NOTE:${sanitizeVcfValue(noteParts.join(" - "))}`);
+        lines.push("END:VCARD");
+        return lines.join("\r\n");
+      }
+
+      function csvEscape(val) {
+        const str = String(val || "").replace(/\r?\n/g, " ");
+        return /[",\r\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+      }
+
+      function buildLeadsCsv(leads) {
+        const header = ["capturedAt", "source", "name", "company", "phone", "email", "note"];
+        return [
+          header.join(","),
+          ...leads.map((lead) => header.map((k) => csvEscape(lead[k])).join(","))
+        ].join("\r\n");
+      }
+
+      function triggerDownload(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.setTimeout(() => URL.revokeObjectURL(url), 1200);
+      }
+
+      function toSlug(name) {
+        return String(name || "contact").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "contact";
+      }
+
+      function loadLeads() {
+        try {
+          const raw = window.localStorage.getItem(LEAD_CAPTURE_CONFIG.storageKey);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveLeads(leads) {
+        try {
+          window.localStorage.setItem(LEAD_CAPTURE_CONFIG.storageKey, JSON.stringify(leads));
+        } catch (err) {
+          /* ignore storage restrictions */
+        }
+      }
+
+      function clearFieldError(input, errEl) {
+        input.removeAttribute("aria-invalid");
+        errEl.textContent = "";
+      }
+
+      function setFieldError(input, errEl, msg) {
+        input.setAttribute("aria-invalid", "true");
+        errEl.textContent = msg;
+      }
+
+      function renderLeadLog() {
+        const leads = loadLeads();
+        exchangeLeadCount.textContent = String(leads.length);
+        while (exchangeLeadList.firstChild) {
+          exchangeLeadList.removeChild(exchangeLeadList.firstChild);
+        }
+
+        if (leads.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "lead-empty";
+          empty.textContent = "No contacts exchanged yet in this browser. Submit the Share your info tab to see how leads appear here.";
+          exchangeLeadList.appendChild(empty);
+          return;
+        }
+
+        leads.forEach((lead) => {
+          const card = document.createElement("article");
+          card.className = "lead-item";
+
+          const head = document.createElement("div");
+          head.className = "lead-item-head";
+
+          const nameEl = document.createElement("span");
+          nameEl.className = "lead-item-name";
+          nameEl.textContent = lead.company ? `${lead.name} (${lead.company})` : lead.name;
+
+          const sourceEl = document.createElement("span");
+          sourceEl.className = "lead-item-source";
+          sourceEl.textContent = lead.source || "direct";
+
+          head.appendChild(nameEl);
+          head.appendChild(sourceEl);
+          card.appendChild(head);
+
+          const metaParts = [];
+          if (lead.capturedAt) {
+            const dt = new Date(lead.capturedAt);
+            metaParts.push(Number.isNaN(dt.getTime()) ? lead.capturedAt : dt.toLocaleString());
+          }
+          if (lead.phone) metaParts.push(lead.phone);
+          if (lead.email) metaParts.push(lead.email);
+          if (metaParts.length > 0) {
+            const metaEl = document.createElement("p");
+            metaEl.className = "lead-item-meta";
+            metaEl.textContent = metaParts.join(" | ");
+            card.appendChild(metaEl);
+          }
+
+          if (lead.note) {
+            const noteEl = document.createElement("p");
+            noteEl.className = "lead-item-note";
+            noteEl.textContent = lead.note;
+            card.appendChild(noteEl);
+          }
+
+          const foot = document.createElement("div");
+          foot.className = "lead-item-foot";
+          const vcfBtn = document.createElement("button");
+          vcfBtn.type = "button";
+          vcfBtn.className = "btn btn-sm";
+          vcfBtn.textContent = "Download .vcf";
+          vcfBtn.addEventListener("click", () => {
+            const file = `${toSlug(lead.name)}.vcf`;
+            triggerDownload(file, buildVisitorVcard(lead), "text/vcard;charset=utf-8");
+            leadLogStatus.textContent = `Downloaded ${file}`;
+          });
+          foot.appendChild(vcfBtn);
+          card.appendChild(foot);
+
+          exchangeLeadList.appendChild(card);
+        });
+      }
+
+      function selectExchangeTab(which) {
+        const isForm = which !== "log";
+        tabExchangeForm.setAttribute("aria-selected", isForm ? "true" : "false");
+        tabExchangeLog.setAttribute("aria-selected", isForm ? "false" : "true");
+        panelExchangeForm.hidden = !isForm;
+        panelExchangeLog.hidden = isForm;
+        if (!isForm) renderLeadLog();
+      }
+
+      function openExchangeModal(trigger, tab) {
+        exchangeLastTrigger = trigger || document.activeElement;
+        exchangeContactBtn.classList.remove("is-nudge");
+        selectExchangeTab(tab || "form");
+        exchangeModal.hidden = false;
+        window.requestAnimationFrame(() => {
+          exchangeModal.classList.add("is-open");
+          if (tab === "log") {
+            exportLeadsCsvBtn.focus();
+          } else if (!exchangeForm.hidden) {
+            exName.focus();
+          } else {
+            exchangeCloseBtn.focus();
+          }
+        });
+      }
+
+      function closeExchangeModal() {
+        exchangeModal.classList.remove("is-open");
+        window.setTimeout(() => {
+          if (!exchangeModal.classList.contains("is-open")) {
+            exchangeModal.hidden = true;
+          }
+        }, 200);
+        if (exchangeLastTrigger && typeof exchangeLastTrigger.focus === "function") {
+          exchangeLastTrigger.focus();
+        }
+      }
+
+      exchangeContactBtn.addEventListener("click", () => openExchangeModal(exchangeContactBtn, "form"));
+      exchangeCloseBtn.addEventListener("click", closeExchangeModal);
+      exchangeModal.addEventListener("click", (e) => {
+        if (e.target === exchangeModal) closeExchangeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && exchangeModal.classList.contains("is-open")) {
+          closeExchangeModal();
+        }
+      });
+
+      tabExchangeForm.addEventListener("click", () => selectExchangeTab("form"));
+      tabExchangeLog.addEventListener("click", () => selectExchangeTab("log"));
+
+      exchangeForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearFieldError(exName, errExName);
+        clearFieldError(exPhone, errExContact);
+        clearFieldError(exEmail, errExEmail);
+
+        const nameVal = exName.value.trim();
+        const companyVal = exCompany.value.trim();
+        const phoneVal = exPhone.value.trim();
+        const emailVal = exEmail.value.trim();
+        const noteVal = exNote.value.trim();
+
+        let firstBad = null;
+        if (!nameVal) {
+          setFieldError(exName, errExName, "Enter your name.");
+          firstBad = firstBad || exName;
+        }
+        if (!phoneVal && !emailVal) {
+          setFieldError(exPhone, errExContact, "Enter a phone number or email address.");
+          firstBad = firstBad || exPhone;
+        }
+        if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          setFieldError(exEmail, errExEmail, "Enter a valid email address with an @ sign.");
+          firstBad = firstBad || exEmail;
+        }
+        if (firstBad) {
+          firstBad.focus();
+          return;
+        }
+
+        const lead = {
+          id: `lead-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
+          cardSlug: LEAD_CAPTURE_CONFIG.cardSlug,
+          recipient: LEAD_CAPTURE_CONFIG.ownerName,
+          source: currentLeadSource,
+          name: nameVal,
+          company: companyVal,
+          phone: phoneVal,
+          email: emailVal,
+          note: noteVal,
+          capturedAt: new Date().toISOString()
+        };
+
+        saveLeads([lead, ...loadLeads()]);
+        lastExchangedLead = lead;
+        renderLeadLog();
+
+        let deliveredLive = false;
+        if (LEAD_CAPTURE_CONFIG.endpoint) {
+          exchangeSubmitBtn.disabled = true;
+          try {
+            const resp = await fetch(LEAD_CAPTURE_CONFIG.endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(lead)
+            });
+            deliveredLive = resp.ok;
+          } catch (err) {
+            deliveredLive = false;
+          } finally {
+            exchangeSubmitBtn.disabled = false;
+          }
+        }
+
+        exchangeConfirmTitle.textContent = deliveredLive ? "Contact sent to John" : "Contact exchanged (preview)";
+        exchangeConfirmNote.textContent = deliveredLive
+          ? "Delivered to the configured webhook endpoint and saved in this browser's lead log."
+          : "Saved locally in this browser preview. Connect a Cloudflare Worker or webhook URL in LEAD_CAPTURE_CONFIG.endpoint for live delivery.";
+
+        const summaryLines = [
+          `To: ${lead.recipient}`,
+          `Name: ${lead.name}`,
+          lead.company ? `Company: ${lead.company}` : "",
+          lead.phone ? `Phone: ${lead.phone}` : "",
+          lead.email ? `Email: ${lead.email}` : "",
+          lead.note ? `Note: ${lead.note}` : "",
+          `Source: ${lead.source}`,
+          `Status: ${deliveredLive ? "Delivered to webhook" : "Saved locally in browser preview"}`
+        ].filter(Boolean);
+
+        exchangeConfirmSummary.textContent = summaryLines.join("\n");
+        exchangeForm.hidden = true;
+        exchangeConfirmation.classList.add("is-visible");
+        exDownloadVcfBtn.focus();
+      });
+
+      exDownloadVcfBtn.addEventListener("click", () => {
+        if (!lastExchangedLead) return;
+        triggerDownload(`${toSlug(lastExchangedLead.name)}.vcf`, buildVisitorVcard(lastExchangedLead), "text/vcard;charset=utf-8");
+        exDownloadVcfBtn.textContent = "Downloaded .vcf";
+        window.setTimeout(() => { exDownloadVcfBtn.textContent = "Download visitor .vcf"; }, 1800);
+      });
+
+      exCopySummaryBtn.addEventListener("click", () => {
+        const text = exchangeConfirmSummary.textContent || "";
+        const done = () => {
+          exCopySummaryBtn.textContent = "Copied";
+          window.setTimeout(() => { exCopySummaryBtn.textContent = "Copy details"; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(done);
+        } else {
+          done();
+        }
+      });
+
+      exViewLogBtn.addEventListener("click", () => selectExchangeTab("log"));
+
+      exAnotherBtn.addEventListener("click", () => {
+        exchangeForm.reset();
+        exchangeForm.hidden = false;
+        exchangeConfirmation.classList.remove("is-visible");
+        exName.focus();
+      });
+
+      exportLeadsCsvBtn.addEventListener("click", () => {
+        const leads = loadLeads();
+        if (leads.length === 0) {
+          leadLogStatus.textContent = "No leads to export yet.";
+          return;
+        }
+        triggerDownload(`cardtiva-leads-${LEAD_CAPTURE_CONFIG.cardSlug}.csv`, buildLeadsCsv(leads), "text/csv;charset=utf-8");
+        leadLogStatus.textContent = `Exported ${leads.length} lead(s) to CSV.`;
+      });
+
+      clearLeadsBtn.addEventListener("click", () => {
+        saveLeads([]);
+        lastExchangedLead = null;
+        renderLeadLog();
+        leadLogStatus.textContent = "Demo leads cleared.";
+      });
+
+      renderLeadLog();
 
     })();
   </script>
